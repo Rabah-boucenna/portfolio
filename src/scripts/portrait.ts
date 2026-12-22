@@ -102,10 +102,13 @@ async function start(root: HTMLElement) {
   };
 
   const resize = () => {
-    const w = Math.round(canvas.clientWidth * Math.min(2, devicePixelRatio || 1));
-    if (!w || w === canvas.width) return;
-    canvas.width = w;
-    canvas.height = Math.round((w * H) / W);
+    const dpr = Math.min(2, devicePixelRatio || 1);
+    canvas.style.width = '';
+    const cell = Math.max(2, Math.floor((canvas.clientWidth * dpr) / W));
+    canvas.style.width = `${(cell * W) / dpr}px`;
+    if (canvas.width === cell * W && canvas.height === cell * H) return;
+    canvas.width = cell * W;
+    canvas.height = cell * H;
     draw();
   };
 
@@ -144,7 +147,7 @@ async function start(root: HTMLElement) {
   addEventListener('themechange', () => { readTheme(); draw(); });
 
   readTheme();
-  new ResizeObserver(resize).observe(canvas);
+  new ResizeObserver(resize).observe(root);
   resize();
   show(kernel);
 }
