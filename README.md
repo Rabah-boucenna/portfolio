@@ -6,3 +6,4 @@ My portfolio: projects, experience, awards and CV. It is a static site built wit
 
 - **The portrait** on the home page is a real 3×3 convolution running in the browser. Pick a kernel, or move over the image to see the numbers. The maths is in [`src/lib/conv.ts`](src/lib/conv.ts).
 - **The work page** is an endless field you can drag, scroll, flick or move with the arrow keys. A plain list is one click away. The geometry is in [`src/lib/lattice.ts`](src/lib/lattice.ts).
+- **The project artwork** is SVG drawn at build time from each project's own results, so it follows the dark and light themes.
