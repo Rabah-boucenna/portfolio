@@ -25,3 +25,14 @@
   .conv canvas { height: min(80svh, 52vw); max-height: 940px; margin-bottom: calc(var(--name) * -0.42); }
 }
 .conv noscript img { height: min(56svh, 104vw); width: auto; filter: grayscale(1); }
+.hero { --name: calc((100vw - 2 * var(--gutter)) / 4.95); }
+.name {
+  grid-area: name; position: relative; z-index: 1; pointer-events: none;
+  font: 900 var(--name)/0.8 var(--display);
+  text-transform: uppercase; letter-spacing: 0;
+}
+.name span { display: block; }
+@media (min-width: 900px) {
+  .hero { --name: calc((100vw - 2 * var(--gutter)) / 8.6); }
+  .name { display: flex; justify-content: space-between; }
+}
