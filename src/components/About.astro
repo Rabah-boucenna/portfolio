@@ -1,0 +1,9 @@
+---
+import { about } from '../data/about';
+---
+<section class="section split" id="about">
+  <div>
+    <h2 class="sr">About me</h2>
+    <div class="prose about-text">{about.map((p) => <p>{p}</p>)}</div>
+  </div>
+</section>
