@@ -32,5 +32,6 @@ const next = nextOf(project);
       ))}
       <section class="split"><h2>Built with</h2><p class="prose">{project.stack.join(', ')}</p></section>
     </div>
+    <a class="next" href={`/work/${next.slug}/`} data-astro-prefetch><span class="ui dim">Next project</span><span class="title">{next.title}</span></a>
   </article>
 </Base>
