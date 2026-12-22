@@ -8,6 +8,11 @@ const project: Project = {
   art: 'A small 3D bedroom with a desk, a bed and shelves, lit in red and violet.',
   stack: ['JavaScript', 'Three.js', 'CSS'],
   live: 'https://rabah-boucenna-portfolio.vercel.app/',
+  facts: [
+    { value: '1', label: 'HTML file' },
+    { value: 'Day / night', label: 'lighting for the whole scene' },
+  ],
+  sections: [
   ],
 };
 
