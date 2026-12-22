@@ -13,4 +13,7 @@ const lines = Array.from({ length: 15 }, (_, r) => {
 });
 ---
 <svg viewBox="0 0 600 400" class="art">
+  {lines.map(({ cells, kept }, r) => cells.map((c, i) => (
+    <rect x={c.x} y={24 + r * 24} width={c.w} height="14" class:list={[kept ? ((r * 7 + i * 3) % 11 === 0 ? 'hot' : 'ink') : 'dim']} />
+  )))}
 </svg>
