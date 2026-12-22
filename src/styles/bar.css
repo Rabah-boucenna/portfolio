@@ -27,3 +27,6 @@
   .clock { display: flex; }
   .wide { display: flex !important; }
 }
+@media (pointer: coarse) {
+  .bar .talk { height: 44px; margin-block: 2px; }
+}
