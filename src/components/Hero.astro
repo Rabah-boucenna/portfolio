@@ -8,5 +8,9 @@ const [last, first] = profile.name.split(' ');
   <div class="hero-intro">
     <p class="ui">{profile.role}<br /><span class="dim">{profile.school}</span></p>
     <p class="lead">{profile.intro}</p>
+    <div class="hero-actions ui">
+      <a class="btn solid" href={profile.cv} download>Download CV</a>
+      <a class="btn" href="/work/" data-astro-prefetch>See my work</a>
+    </div>
   </div>
 </section>
