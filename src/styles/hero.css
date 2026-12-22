@@ -5,3 +5,10 @@
   padding: 20px var(--gutter);
   grid-template: 'intro' auto 'conv' 1fr 'name' auto 'hud' auto / minmax(0, 1fr);
 }
+@media (min-width: 900px) {
+  .hero {
+    grid-template: 'intro conv hud' minmax(0, 1fr) 'name name name' auto / minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 0 var(--gap);
+    max-height: 1200px;
+  }
+}
