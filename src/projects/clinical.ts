@@ -9,7 +9,6 @@ const project: Project = {
   stack: ['Python', 'scikit-learn', 'PyTorch', 'Transformers'],
   facts: [
     { value: 'MTSamples', label: 'the dataset of clinical notes' },
-    { value: '2', label: 'approaches: classical and fine-tuned' },
     { value: '2', label: 'models fine-tuned: BERT and Bio_ClinicalBERT' },
   ],
   sections: [
