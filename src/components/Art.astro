@@ -20,3 +20,6 @@ const pieces: Record<string, typeof TinyVision> = {
 };
 const Piece = pieces[project.slug];
 ---
+<div class="art-frame" role={named ? 'img' : undefined} aria-label={named ? project.art : undefined} aria-hidden={named ? undefined : 'true'}>
+  <Piece />
+</div>
