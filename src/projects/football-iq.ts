@@ -8,6 +8,11 @@ const project: Project = {
   art: 'The Football IQ badge over a floodlit stadium.',
   stack: ['Flutter', 'Dart'],
   repo: 'https://github.com/Rabah-boucenna/football_IQ',
+  facts: [
+    { value: '5', label: 'ways to play' },
+    { value: 'Android', label: 'first target platform' },
+  ],
+  sections: [
   ],
 };
 
