@@ -24,15 +24,15 @@
   @media (prefers-reduced-motion: no-preference) {
     .ticker { view-timeline: --ticker; }
     /* Longhand on purpose: the CSS minifier folds the timeline into the shorthand, and browsers reject that. */
-    .ticker p, .award .place, .featured .art-frame img, .case > .art-frame img { animation-timing-function: linear; animation-fill-mode: both; animation-timeline: view(); }
+    .ticker p, .award .place, .featured .art-frame img { animation-timing-function: linear; animation-fill-mode: both; animation-timeline: view(); }
     .ticker p { animation-name: slide; animation-timeline: --ticker; }
     .ticker p + p { animation-name: slide-back; }
     .award .place { animation-name: drift; }
-    .featured .art-frame img, .case > .art-frame img { animation-name: pan; }
+    .featured .art-frame img { animation-name: pan; }
   }
 }
 @keyframes slide { from { transform: translateX(4vw); } to { transform: translateX(-80vw); } }
 @keyframes slide-back { from { transform: translateX(-90vw); } to { transform: translateX(-6vw); } }
 @keyframes drift { from { transform: translateY(12px); } to { transform: translateY(-12px); } }
-@keyframes pan { from { object-position: 50% 30%; transform: scale(1.12) translateY(-3%); } to { transform: scale(1.12) translateY(3%); } }
+@keyframes pan { from { transform: scale(1.05) translateY(-2%); } to { transform: scale(1.05) translateY(2%); } }
 @media print { .dots { mask: none; } .rise { opacity: 1; translate: none; } }
