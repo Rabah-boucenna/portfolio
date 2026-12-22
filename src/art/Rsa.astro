@@ -7,4 +7,7 @@ const y = scale(0, 4, 318, 74);
 const pts = runs.map(([m, s]) => [x(m), y(s)] as const);
 ---
 <svg viewBox="0 0 600 400" class="art">
+  {Array.from({ length: 64 }, (_, i) => (
+    <rect x={60 + i * 7.55} y="26" width="5" height="20" class:list={[i >= 44 ? 'hot' : 'dim']} />
+  ))}
 </svg>
