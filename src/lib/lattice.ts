@@ -28,3 +28,10 @@ export function visible(l: Lattice, x: number, y: number): Range {
 export function nearest(l: Lattice, x: number, y: number): { col: number; row: number } {
   return { col: Math.round(x / l.cellW) + 0, row: Math.round(y / l.cellH) + 0 };
 }
+
+/** One tile fills a phone; a desktop shows about three across. */
+export function cellSize(viewW: number, viewH: number): { cellW: number; cellH: number } {
+  const share = viewW < 640 ? 0.86 : viewW < 1024 ? 0.56 : 0.38;
+  const cellW = Math.round(Math.min(viewW * share, viewH * 1.05, 760));
+  return { cellW, cellH: Math.round(cellW * 0.8) };
+}
