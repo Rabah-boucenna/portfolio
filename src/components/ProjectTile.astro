@@ -6,4 +6,6 @@ const { project } = Astro.props;
 ---
 <a class="tile" href={`/work/${project.slug}/`} data-title={project.title} data-astro-prefetch>
   <Art project={project} />
+  <p class="tile-meta ui"><b>{project.title}</b><span>{project.domain} // {numberOf(project)}</span></p>
+  <p class="tile-line">{project.line}</p>
 </a>
