@@ -19,6 +19,11 @@ const next = nextOf(project);
         <h1>{project.title}</h1>
         <p class="case-line">{project.line}</p>
       </div>
+      <div class="case-links ui">
+        {project.repo && <a class="btn solid" href={project.repo}>Code on GitHub</a>}
+        {project.live && <a class="btn solid" href={project.live}>Open the live site</a>}
+        <a class="btn" href="/work/">All work</a>
+      </div>
     </header>
   </article>
 </Base>
