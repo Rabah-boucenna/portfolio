@@ -24,3 +24,9 @@ const person = {
 <link rel="manifest" href="/site.webmanifest" />
 <meta name="theme-color" content="#1c1c1f" media="(prefers-color-scheme: dark)" />
 <meta name="theme-color" content="#cbcbc5" media="(prefers-color-scheme: light)" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={url} />
+<meta property="og:image" content={new URL(image, Astro.site)} />
+<meta name="twitter:card" content="summary_large_image" />
