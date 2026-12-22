@@ -5,18 +5,23 @@ const project: Project = {
   title: 'Football IQ',
   domain: 'Mobile game',
   line: 'A quiz game that finds out how well you really know football.',
-  art: 'The Football IQ badge over a floodlit stadium.',
+  art: 'Three phones on a floodlit pitch, showing the game’s home, modes and leaderboard screens.',
   stack: ['Flutter', 'Dart'],
   repo: 'https://github.com/Rabah-boucenna/football_IQ',
+  shots: [
+    { src: 'football-home', width: 686, height: 1442, alt: 'Home screen with the player’s level, streak and today’s mystery footballer.', tall: true },
+    { src: 'football-play', width: 686, height: 1442, alt: 'List of game modes, from Guess the Player to Guess by Stats.', tall: true },
+    { src: 'football-board', width: 686, height: 1442, alt: 'Leaderboard with points and tiers.', tall: true },
+  ],
   facts: [
-    { value: '5', label: 'ways to play' },
+    { value: '6', label: 'game modes' },
     { value: 'Android', label: 'first target platform' },
   ],
   sections: [
     {
       heading: 'The game',
       body: [
-        'Name a player from a silhouette, from the clubs they played for, from their stats, or from clues that get easier one by one. The fewer clues you need, the more points you get. A daily challenge keeps your streak alive.',
+        'Name a player from a cropped picture, from the clubs they played for, from their stats, or from clues that get easier one by one. The fewer clues you need, the more points you get. A daily challenge keeps your streak alive.',
       ],
     },
     {
