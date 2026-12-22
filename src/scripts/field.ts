@@ -150,3 +150,8 @@ function drop(e: PointerEvent) {
 }
 field.addEventListener('pointerup', drop);
 field.addEventListener('pointercancel', drop);
+
+field.addEventListener('click', (e) => {
+  if (blockClick) { e.preventDefault(); e.stopPropagation(); blockClick = false; }
+}, true);
+field.addEventListener('dragstart', (e) => e.preventDefault());
