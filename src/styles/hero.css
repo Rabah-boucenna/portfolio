@@ -24,3 +24,4 @@
 @media (min-width: 900px) {
   .conv canvas { height: min(80svh, 52vw); max-height: 940px; margin-bottom: calc(var(--name) * -0.42); }
 }
+.conv noscript img { height: min(56svh, 104vw); width: auto; filter: grayscale(1); }
