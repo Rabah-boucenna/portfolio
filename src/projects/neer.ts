@@ -1,0 +1,14 @@
+import type { Project } from './types';
+
+const project: Project = {
+  slug: 'algerian-dinar-forecasting',
+  title: 'Algerian dinar forecasting',
+  domain: 'Time series',
+  line: 'Models and forecasts the dinar’s effective exchange rate, month by month.',
+  art: 'The dinar’s effective exchange rate from 2017 to 2026: a long fall to 2021, then a recovery.',
+  stack: ['R', 'ARIMA', 'ARIMAX', 'Jupyter'],
+  repo: 'https://github.com/Rabah-boucenna/Neer_of_-the_Algerian_Dinar',
+  ],
+};
+
+export default project;
