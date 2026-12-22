@@ -1,17 +1,19 @@
 ---
 import data from '../data/contributions.json';
 import { profile } from '../data/profile';
-const days = [...data.levels].map(Number);
-const lead = new Date(`${data.from}T00:00:00Z`).getUTCDay();
-const weeks = Math.ceil((days.length + lead) / 7);
-const date = new Date(`${data.to}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+import { caption, layout } from '../lib/calendar';
+const { days, months, weeks } = layout(data);
 ---
 <section class="section split" id="github">
   <h2>On GitHub</h2>
-  <div>
-    <svg class="calendar" viewBox={`0 0 ${weeks * 12 - 3} 81`} role="img" aria-label={`GitHub activity over the last year: ${data.total} contributions.`}>
-      {days.map((l, i) => <rect x={Math.floor((i + lead) / 7) * 12} y={((i + lead) % 7) * 12} width="9" height="9" class={l ? `l${l}` : undefined} />)}
+  <div data-calendar={JSON.stringify(data)}>
+    <svg class="calendar" viewBox={`0 0 ${weeks * 12 - 3} 97`} role="img" aria-label={`GitHub activity: ${caption(data)}.`}>
+      <g class="months" aria-hidden="true">{months.map((m) => <text x={m.x * 12} y="9">{m.name}</text>)}</g>
+      <g class="days">{days.map((d) => <rect x={d.x * 12} y={d.y * 12 + 16} width="9" height="9" class={d.level ? `l${d.level}` : undefined} style={`--w:${d.x}`} />)}</g>
     </svg>
-    <p class="calendar-row ui"><span>{data.total} contributions in the year to {date}</span><a href={profile.github}>Rabah-boucenna on GitHub</a></p>
+    <p class="calendar-row ui"><span data-caption>{caption(data)}</span><a href={profile.github}>Rabah-boucenna on GitHub</a></p>
   </div>
 </section>
+<script>
+  import '../scripts/calendar';
+</script>
