@@ -12,3 +12,7 @@
 .awards { display: grid; gap: clamp(40px, 6vw, 88px); }
 .award { display: grid; gap: 18px var(--gap); }
 @media (min-width: 700px) { .award { grid-template-columns: minmax(0, 5fr) minmax(0, 4fr); align-items: end; } }
+.award .place { font: 900 clamp(4.5rem, 10vw, 9rem)/0.8 var(--display); }
+.award h3 { margin: 16px 0 4px; }
+.award .text { margin-top: 12px; max-width: 46ch; }
+.award img { width: 100%; height: auto; }
