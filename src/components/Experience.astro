@@ -13,12 +13,12 @@ import { jobs } from '../data/experience';
         <div>
           <p class="ui" style="margin-bottom: 14px">{j.role}</p>
           <ul>{j.points.map((p) => <li>{p}</li>)}</ul>
-          {j.photos && (
-            <div class="job-photos">
-              {j.photos.map((p) => <img src={`/experience/${p.src}-900.webp`} srcset={`/experience/${p.src}-480.webp 480w, /experience/${p.src}-900.webp 900w`} sizes="(min-width: 1100px) 26vw, (min-width: 700px) 55vw, 92vw" width="900" height="450" alt={p.alt} loading="lazy" decoding="async" />)}
-            </div>
-          )}
         </div>
+        {j.photos && (
+          <div class="job-photos">
+            {j.photos.map((p) => <img src={`/experience/${p.src}-900.webp`} srcset={`/experience/${p.src}-480.webp 480w, /experience/${p.src}-900.webp 900w`} sizes="(min-width: 900px) 32vw, (min-width: 600px) 46vw, 92vw" width="900" height={p.square ? 900 : 450} class={p.square ? 'square' : undefined} alt={p.alt} loading="lazy" decoding="async" />)}
+          </div>
+        )}
       </article>
     ))}
   </div>
