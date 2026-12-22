@@ -1,0 +1,12 @@
+---
+import '../styles/hero.css';
+import { profile } from '../data/profile';
+import KernelPanel from './KernelPanel.astro';
+const [last, first] = profile.name.split(' ');
+---
+<section class="hero">
+  <div class="hero-intro">
+    <p class="ui">{profile.role}<br /><span class="dim">{profile.school}</span></p>
+    <p class="lead">{profile.intro}</p>
+  </div>
+</section>
