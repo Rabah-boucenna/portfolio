@@ -5,4 +5,7 @@ const nine = Array.from({ length: 9 });
 ---
 <aside class="hud ui" data-hud aria-label="Convolution demo">
   <p>This portrait is a live convolution, the operation <a href="/work/tinyvision/">my CNN compiler</a> is built around. Pick a kernel.</p>
+  <div class="kernels">
+    {KERNELS.map((k, i) => <button type="button" data-kernel={k.id} aria-pressed={i === 0 ? 'true' : 'false'}>{k.label}</button>)}
+  </div>
 </aside>
