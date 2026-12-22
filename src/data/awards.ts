@@ -23,6 +23,17 @@ export const awards: Award[] = [
     alt: 'Certificate of achievement for first place in Odyssea, presented to Rabah Boucenna.',
   },
   {
+    place: '1st',
+    event: 'CipherQuest',
+    team: 'Playing as swordv3',
+    date: '2026',
+    text: 'First place in the security event run by SecAI, with 1940 points. Second place finished on 1731.',
+    image: 'cipherquest',
+    width: 716,
+    height: 716,
+    alt: 'Security winners poster: swordv3 on the tallest pillar with 1940 points, ahead of 1731 and 1651.',
+  },
+  {
     place: '3rd',
     event: 'ExAI Datathon',
     team: 'Team Gold and Radium',
