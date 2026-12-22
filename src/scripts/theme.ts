@@ -1,9 +1,11 @@
 const root = document.documentElement;
 
 function set(theme: string, remember: boolean) {
+  root.toggleAttribute('data-switching', true);
   root.dataset.theme = theme;
   if (remember) try { localStorage.setItem('theme', theme); } catch { /* private mode */ }
   dispatchEvent(new CustomEvent('themechange'));
+  requestAnimationFrame(() => root.removeAttribute('data-switching'));
 }
 
 document.querySelector('[data-theme-toggle]')?.addEventListener('click', () => {
