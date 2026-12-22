@@ -9,5 +9,9 @@ import { education as e } from '../data/education';
       <p class="dim" style="margin-top: 8px">{e.degree}, since {e.since}</p>
     </div>
     <div class="facts">{e.results.map((r) => <p class="fact"><b>{r.value}</b><span>{r.label}</span></p>)}</div>
+    <dl class="split" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr))">
+      <div><dt class="ui">Coursework</dt><dd>{e.coursework.join(', ')}</dd></div>
+      <div><dt class="ui">I speak</dt>{e.languages.map((l) => <dd>{l.name}, {l.level}</dd>)}</div>
+    </dl>
   </div>
 </section>
