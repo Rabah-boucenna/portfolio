@@ -5,7 +5,8 @@ const project: Project = {
   title: 'Algerian dinar forecasting',
   domain: 'Time series',
   line: 'Models and forecasts the dinar’s effective exchange rate, month by month.',
-  art: 'The dinar’s effective exchange rate from 2017 to 2026: a long fall to 2021, then a recovery.',
+  art: 'The dinar’s exchange rate as a row of gold bars, one a month. The last ten are red, inside a glass fan for the forecast interval.',
+  figure: 'The effective exchange rate from 2017 to 2026. In red, the ten months held back and their 95% interval.',
   stack: ['R', 'ARIMA', 'ARIMAX', 'Jupyter'],
   repo: 'https://github.com/Rabah-boucenna/Neer_of_-the_Algerian_Dinar',
   facts: [
