@@ -30,3 +30,7 @@ npm run build    # static site in dist/
 | Project artwork | `src/art/`, matched to a project in `src/components/Art.astro` |
 | CV | replace `public/Boucenna_Rabah_CV.pdf` |
 | GitHub activity | `npm run sync:github` |
+
+## Deploy
+
+Import the repository in Vercel and accept the defaults. On any other host, set `SITE_URL` to the public address so links and previews are correct.
