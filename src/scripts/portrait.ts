@@ -49,8 +49,8 @@ async function start(root: HTMLElement) {
   let previous: Kernel | null = null;
   let sweep = 0;
   let spot = { x: 50, y: 101 };
-  /** On light paper, dark pixels need the big dots. */
-  const tone = (k: Kernel, v: number) => (light && k.range !== 'magnitude' ? 1 - v : v);
+  /** On light paper, dark pixels need the big dots. On black, midtones need a lift to read. */
+  const tone = (k: Kernel, v: number) => (k.range === 'magnitude' ? v : light ? 1 - v : v ** 0.68);
 
   function draw() {
     const s = canvas.width / W;
