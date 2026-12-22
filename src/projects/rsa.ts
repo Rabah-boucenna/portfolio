@@ -21,6 +21,12 @@ const project: Project = {
         'I implemented the attack in pure Python, for leaks at either end of the key. It lifts the leaked bits into the low half of a prime, then finds the missing half as a small root of a polynomial using Coppersmith’s method.',
       ],
     },
+    {
+      heading: 'The lattice step',
+      body: [
+        'The LLL reduction is my own and runs on exact fractions instead of floating point. It is slower, but rounding can never break an attack that should have worked.',
+      ],
+    },
   ],
 };
 
