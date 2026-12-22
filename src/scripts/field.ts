@@ -202,3 +202,12 @@ addEventListener('pagehide', remember);
 addEventListener('pageshow', () => {
   field.querySelectorAll<HTMLElement>('.art-frame').forEach((el) => el.style.removeProperty('view-transition-name'));
 });
+
+const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-set-view]')];
+function setView(view: string) {
+  html.dataset.view = view;
+  buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.setView === view)));
+  try { localStorage.setItem('view', view); } catch { /* private mode */ }
+  if (view === 'field') { scrollTo(0, 0); measure(); }
+}
+buttons.forEach((b) => b.addEventListener('click', () => setView(b.dataset.setView!)));
