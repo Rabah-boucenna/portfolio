@@ -19,4 +19,16 @@ export const jobs: Job[] = [
       'Used a YOLO object detection model to find defects in stones.',
     ],
   },
+  {
+    company: 'Ericsson',
+    role: 'Engineering Intern, Telecommunications',
+    from: 'Oct 2026',
+    to: 'Nov 2026',
+    place: 'Algeria',
+    points: [
+      'Rotated through four departments: radio integration, transmission integration, radio frequency and network optimization.',
+      'Followed radio sites from integration to on-air service, then saw how coverage and quality are tuned afterwards.',
+      'Worked alongside field and network engineers on large-scale telecom operations.',
+    ],
+  },
 ];
