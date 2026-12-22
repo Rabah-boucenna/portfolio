@@ -1,19 +1,3 @@
----
-const phones = [64, 232, 400];
-const booked = [9, 16, 17];
----
-<svg viewBox="0 0 600 400" class="art">
-  {phones.map((x, i) => <rect x={x} y={i === 1 ? 30 : 54} width="136" height="292" class="box" />)}
-  {[0, 1, 2, 3].map((r) => (
-    <>
-      <rect x="78" y={76 + r * 62} width="30" height="30" class:list={[r === 1 ? 'hot' : 'ink']} />
-      <path d={`M118 ${84 + r * 62}h62M118 ${98 + r * 62}h40`} class="ink-ln bar" />
-    </>
-  ))}
-  {Array.from({ length: 28 }, (_, d) => (
-    <rect x={246 + (d % 4) * 28} y={52 + Math.floor(d / 4) * 36} width="22" height="28" class:list={[booked.includes(d) ? 'hot' : 'dim']} />
-  ))}
-  {[[0, 74, 0], [34, 60, 1], [0, 88, 0], [20, 74, 1], [0, 50, 0]].map(([dx, w, me], r) => (
-    <rect x={414 + dx + (me ? 0 : 0)} y={76 + r * 48} width={w} height="30" class:list={[me ? 'hot' : 'ink']} />
-  ))}
-</svg>
+<div class="art photo ra7a">
+  <img src="/work/ra7a.webp" alt="" width="584" height="880" loading="lazy" decoding="async" />
+</div>
