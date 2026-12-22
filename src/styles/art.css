@@ -5,12 +5,7 @@
   background: var(--tile);
 }
 .art { width: 100%; height: 100%; }
-.art-frame::after {
-  content: '';
-  position: absolute; inset: 0;
-  background: repeating-linear-gradient(0deg, var(--scan) 0 1px, transparent 1px 3px);
-  pointer-events: none;
-}
+.art-frame img { width: 100%; height: 100%; object-fit: cover; }
 .art .ink { fill: var(--ink); }
 .art .dim { fill: var(--mute); }
 .art .hot { fill: var(--hot); }
@@ -29,13 +24,3 @@
 .art .mid { text-anchor: middle; }
 .art .end { text-anchor: end; }
 .art .gone { opacity: 0.45; }
-.photo { display: grid; grid-template: 100% / 100%; place-items: center; }
-.photo > * { grid-area: 1 / 1; }
-.fill-img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; }
-.badge { width: 34%; height: auto; }
-.room { background: #0b090e; }
-.room img { height: 100%; width: auto; }
-.ra7a { background: #165300; align-items: start; }
-.art-frame:has(.ra7a)::after { display: none; }
-.ra7a img { width: 42%; max-width: none; height: auto; margin-top: 5%; border: solid #050505; border-width: 7px 7px 0; border-radius: 26px 26px 0 0; }
-.case .ra7a img { width: 36.5%; margin-top: 3%; }
