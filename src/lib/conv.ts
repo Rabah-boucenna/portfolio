@@ -54,3 +54,10 @@ export const KERNELS: readonly Kernel[] = [identity, sobelX, sobelY, laplacian, 
 export function kernelById(id: string): Kernel {
   return KERNELS.find((k) => k.id === id) ?? identity;
 }
+
+/** Reads a pixel, repeating the border when the window hangs over the edge. */
+export function sample(src: ArrayLike<number>, w: number, h: number, x: number, y: number): number {
+  const cx = Math.min(w - 1, Math.max(0, x));
+  const cy = Math.min(h - 1, Math.max(0, y));
+  return src[cy * w + cx];
+}
