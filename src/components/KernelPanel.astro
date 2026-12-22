@@ -8,4 +8,11 @@ const nine = Array.from({ length: 9 });
   <div class="kernels">
     {KERNELS.map((k, i) => <button type="button" data-kernel={k.id} aria-pressed={i === 0 ? 'true' : 'false'}>{k.label}</button>)}
   </div>
+  <div class="mats" aria-hidden="true">
+    <div class="mat" data-input>{nine.map(() => <i>0</i>)}</div>
+    <span>×</span>
+    <div class="mat" data-weights>{KERNELS[0].weights.map((w) => <i>{w}</i>)}</div>
+    <span>=</span>
+    <span class="mat-out" data-output>0</span>
+  </div>
 </aside>
