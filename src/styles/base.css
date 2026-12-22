@@ -19,3 +19,9 @@ a { color: inherit; text-decoration-color: var(--mute); text-underline-offset: 0
 a:hover { text-decoration-color: var(--hot); }
 :focus-visible { outline: 2px solid var(--hot); outline-offset: 3px; }
 ::selection { background: var(--hot); color: var(--on-hot); }
+.ui {
+  font: 400 0.8125rem/1.45 var(--mono);
+  font-stretch: 75%;
+  letter-spacing: -0.01em;
+}
+.dim { color: var(--dim); }
