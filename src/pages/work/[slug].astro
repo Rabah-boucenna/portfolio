@@ -26,5 +26,11 @@ const next = nextOf(project);
       </div>
     </header>
     <div class="facts">{project.facts.map((f) => <p class="fact"><b>{f.value}</b><span>{f.label}</span></p>)}</div>
+    <div class="case-body">
+      {project.sections.map((s) => (
+        <section class="split"><h2>{s.heading}</h2><div class="prose">{s.body.map((p) => <p>{p}</p>)}</div></section>
+      ))}
+      <section class="split"><h2>Built with</h2><p class="prose">{project.stack.join(', ')}</p></section>
+    </div>
   </article>
 </Base>
