@@ -22,7 +22,7 @@ const sobelX: Kernel = {
   label: 'Sobel X',
   weights: [-1, 0, 1, -2, 0, 2, -1, 0, 1],
   range: 'magnitude',
-  note: 'Fires on vertical edges.',
+  note: 'Finds vertical edges, drawn in red.',
 };
 
 const sobelY: Kernel = {
@@ -30,7 +30,7 @@ const sobelY: Kernel = {
   label: 'Sobel Y',
   weights: [-1, -2, -1, 0, 0, 0, 1, 2, 1],
   range: 'magnitude',
-  note: 'Fires on horizontal edges.',
+  note: 'Finds horizontal edges, drawn in red.',
 };
 
 const laplacian: Kernel = {
@@ -38,7 +38,7 @@ const laplacian: Kernel = {
   label: 'Laplacian',
   weights: [-1, -1, -1, -1, 8, -1, -1, -1, -1],
   range: 'magnitude',
-  note: 'Fires on edges in every direction.',
+  note: 'Finds edges in every direction, drawn in red.',
 };
 
 const emboss: Kernel = {
