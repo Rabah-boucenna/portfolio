@@ -1,3 +1,7 @@
 # Rabah Boucenna, portfolio
 
 My portfolio: projects, experience, awards and CV. It is a static site built with [Astro](https://astro.build), with no UI framework and very little JavaScript.
+
+## What to look at
+
+- **The portrait** on the home page is a real 3×3 convolution running in the browser. Pick a kernel, or move over the image to see the numbers. The maths is in [`src/lib/conv.ts`](src/lib/conv.ts).
