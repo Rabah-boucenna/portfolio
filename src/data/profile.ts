@@ -11,4 +11,5 @@ export const profile = {
   github: 'https://github.com/Rabah-boucenna',
   linkedin: 'https://www.linkedin.com/in/rabah-boucenna-149394374',
   instagram: 'https://www.instagram.com/rx_rabah/',
+  cv: '/Boucenna_Rabah_CV.pdf',
 } as const;
