@@ -12,4 +12,16 @@ const mid = (f: number[]) => f.reduce((a, b) => a + y1(b), 0) / f.length;
   {after.map((n) => n.from.map((i) => (
     <path d={`M218 ${y1(i)}C300 ${y1(i)} 300 ${mid(n.from)} 382 ${mid(n.from)}`} class:list={['ln', n.from.length > 1 && 'hot-ln']} />
   )))}
+  {before.map((label, i) => (
+    <g class:list={[['bn', 'relu', 'flat'].includes(label) && 'gone']}>
+      <rect x="112" y={y1(i) - 10} width="106" height="20" class="box" />
+      <text x="122" y={y1(i) + 4.5} class="t">{label}</text>
+    </g>
+  ))}
+  {after.map((n) => (
+    <g>
+      <rect x="382" y={mid(n.from) - 10} width="106" height="20" class:list={[n.from.length > 1 ? 'hot-box' : 'box']} />
+      <text x="392" y={mid(n.from) + 4.5} class:list={['t', n.from.length > 1 && 't-on']}>{n.label}{n.from.length === 3 ? '+relu' : ''}</text>
+    </g>
+  ))}
 </svg>
