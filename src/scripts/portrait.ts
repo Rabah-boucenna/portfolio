@@ -101,6 +101,14 @@ async function start(root: HTMLElement) {
     requestAnimationFrame(() => { queued = false; draw(); });
   };
 
+  const resize = () => {
+    const w = Math.round(canvas.clientWidth * Math.min(2, devicePixelRatio || 1));
+    if (!w || w === canvas.width) return;
+    canvas.width = w;
+    canvas.height = Math.round((w * H) / W);
+    draw();
+  };
+
   readTheme();
   new ResizeObserver(resize).observe(canvas);
   resize();
