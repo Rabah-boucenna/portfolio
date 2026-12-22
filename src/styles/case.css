@@ -5,3 +5,5 @@
 .case-line { margin-top: 14px; font-size: clamp(1.1rem, 1.6vw, 1.35rem); line-height: 1.4; max-width: 44ch; }
 .case .art-frame { aspect-ratio: auto; height: min(62svh, 66vw); }
 .case .art-frame { view-transition-name: art; }
+.case-links { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (min-width: 900px) { .case-links { justify-content: flex-end; } }
