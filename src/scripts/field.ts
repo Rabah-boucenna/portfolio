@@ -211,3 +211,8 @@ function setView(view: string) {
   if (view === 'field') { scrollTo(0, 0); measure(); }
 }
 buttons.forEach((b) => b.addEventListener('click', () => setView(b.dataset.setView!)));
+
+setView(html.dataset.view ?? 'field');
+restore();
+render();
+new ResizeObserver(measure).observe(field);
