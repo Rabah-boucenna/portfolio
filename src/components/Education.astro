@@ -8,5 +8,6 @@ import { education as e } from '../data/education';
       <h3>{e.school}</h3>
       <p class="dim" style="margin-top: 8px">{e.degree}, since {e.since}</p>
     </div>
+    <div class="facts">{e.results.map((r) => <p class="fact"><b>{r.value}</b><span>{r.label}</span></p>)}</div>
   </div>
 </section>
