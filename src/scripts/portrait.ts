@@ -94,6 +94,13 @@ async function start(root: HTMLElement) {
     if (output) output.textContent = String(Math.round(dot(patch, kernel.weights)));
   }
 
+  let queued = false;
+  const paint = () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => { queued = false; draw(); });
+  };
+
   readTheme();
   new ResizeObserver(resize).observe(canvas);
   resize();
