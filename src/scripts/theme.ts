@@ -11,3 +11,9 @@ document.querySelector('[data-theme-toggle]')?.addEventListener('click', () => {
   if (document.startViewTransition) document.startViewTransition(() => set(next, true));
   else set(next, true);
 });
+
+matchMedia('(prefers-color-scheme: light)').addEventListener('change', (e) => {
+  let saved: string | null = null;
+  try { saved = localStorage.getItem('theme'); } catch { /* private mode */ }
+  if (!saved) set(e.matches ? 'light' : 'dark', false);
+});
