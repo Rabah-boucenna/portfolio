@@ -61,3 +61,9 @@ export function sample(src: ArrayLike<number>, w: number, h: number, x: number, 
   const cy = Math.min(h - 1, Math.max(0, y));
   return src[cy * w + cx];
 }
+
+export function patchAt(src: ArrayLike<number>, w: number, h: number, x: number, y: number): number[] {
+  const out: number[] = [];
+  for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) out.push(sample(src, w, h, x + i, y + j));
+  return out;
+}
