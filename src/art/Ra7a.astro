@@ -13,4 +13,7 @@ const booked = [9, 16, 17];
   {Array.from({ length: 28 }, (_, d) => (
     <rect x={246 + (d % 4) * 28} y={52 + Math.floor(d / 4) * 36} width="22" height="28" class:list={[booked.includes(d) ? 'hot' : 'dim']} />
   ))}
+  {[[0, 74, 0], [34, 60, 1], [0, 88, 0], [20, 74, 1], [0, 50, 0]].map(([dx, w, me], r) => (
+    <rect x={414 + dx + (me ? 0 : 0)} y={76 + r * 48} width={w} height="30" class:list={[me ? 'hot' : 'ink']} />
+  ))}
 </svg>
