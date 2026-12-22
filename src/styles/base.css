@@ -39,3 +39,8 @@ h3 { font-size: clamp(1.15rem, 1.7vw, 1.5rem); line-height: 1.2; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip { position: fixed; z-index: 50; top: 8px; left: 8px; padding: 12px 16px; background: var(--ink); color: var(--bg); transform: translateY(-200%); }
 .skip:focus { transform: none; }
+.section { padding: var(--section) var(--gutter) 0; scroll-margin-top: calc(var(--section) * -0.4); }
+.split { display: grid; gap: 28px var(--gap); }
+@media (min-width: 900px) {
+  .split { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
+}
