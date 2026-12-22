@@ -29,4 +29,27 @@ function makeCell(index: number): HTMLElement {
   return cell;
 }
 
+let active = '';
+function render() {
+  const v = visible(grid, cam.x, cam.y);
+  for (const [key, el] of cells) {
+    const [c, r] = key.split(',').map(Number);
+    if (c >= v.c0 && c <= v.c1 && r >= v.r0 && r <= v.r1) continue;
+    el.remove();
+    el.classList.remove('is-active');
+    cells.delete(key);
+    const i = Number(el.dataset.index);
+    spare.set(i, [...(spare.get(i) ?? []), el]);
+  }
+  for (let r = v.r0; r <= v.r1; r++) {
+    for (let c = v.c0; c <= v.c1; c++) {
+      const key = `${c},${r}`;
+      if (cells.has(key)) continue;
+      const el = makeCell(projectAt(c, r, tiles.length));
+      el.style.transform = `translate(${c * grid.cellW}px, ${r * grid.cellH}px)`;
+      cells.set(key, el);
+      plane.append(el);
+    }
+  }
+  plane.style.transform = `translate3d(${-cam.x}px, ${-cam.y}px, 0)`;
 }
