@@ -52,4 +52,11 @@ function render() {
     }
   }
   plane.style.transform = `translate3d(${-cam.x}px, ${-cam.y}px, 0)`;
+  const n = nearest(grid, cam.x, cam.y);
+  const key = `${n.col},${n.row}`;
+  if (key !== active) {
+    cells.get(active)?.classList.remove('is-active');
+    cells.get(key)?.classList.add('is-active');
+    active = key;
+  }
 }
