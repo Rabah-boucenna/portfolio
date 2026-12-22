@@ -45,6 +45,31 @@ async function start(root: HTMLElement) {
     light = document.documentElement.dataset.theme === 'light';
   };
 
+  let kernel = KERNELS[0];
+  let previous: Kernel | null = null;
+  let sweep = 0;
+  let spot = { x: 62, y: 47 };
+  /** On light paper, dark pixels need the big dots. */
+  const tone = (k: Kernel, v: number) => (light && k.range !== 'magnitude' ? 1 - v : v);
+
+  function draw() {
+    const s = canvas.width / W;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    const now = mapFor(kernel);
+    const old = previous && mapFor(previous);
+    ctx.fillStyle = ink;
+    for (let y = 0; y < H; y++) {
+      const fresh = y < sweep;
+      const map = fresh ? now : old;
+      const k = fresh ? kernel : previous;
+      if (!map || !k) continue;
+      for (let x = 0; x < W; x++) {
+        const i = y * W + x;
+        if (mask[i] < 0.5) continue;
+        const a = s * (0.14 + 0.82 * tone(k, map[i]));
+        ctx.fillRect(x * s + (s - a) / 2, y * s + (s - a) / 2, a, a);
+      }
+    }
   }
 
   readTheme();
