@@ -1,10 +1,10 @@
 import { KERNELS, convolve, dot, kernelById, normalise, patchAt, type Kernel } from '../lib/conv';
 
-const W = 128;
-const H = 144;
+const W = 192;
+const H = 216;
 
-/** The PNG keeps brightness in red and the cut-out mask in green. */
-async function load(src: string): Promise<{ lum: Float32Array; mask: Float32Array }> {
+/** The image keeps brightness in red, the cut-out mask in green and where the hair is in blue. */
+async function load(src: string): Promise<{ lum: Float32Array; mask: Float32Array; hair: Float32Array }> {
   const img = new Image();
   img.src = src;
   await img.decode();
@@ -16,17 +16,19 @@ async function load(src: string): Promise<{ lum: Float32Array; mask: Float32Arra
   const d = ctx.getImageData(0, 0, W, H).data;
   const lum = new Float32Array(W * H);
   const mask = new Float32Array(W * H);
+  const hair = new Float32Array(W * H);
   for (let i = 0; i < W * H; i++) {
     lum[i] = d[i * 4];
     mask[i] = d[i * 4 + 1] / 255;
+    hair[i] = d[i * 4 + 2] / 255;
   }
-  return { lum, mask };
+  return { lum, mask, hair };
 }
 
 async function start(root: HTMLElement) {
   const canvas = root.querySelector('canvas')!;
   const ctx = canvas.getContext('2d')!;
-  const { lum, mask } = await load(canvas.dataset.src!);
+  const { lum, mask, hair } = await load(canvas.dataset.src!);
 
   const cache = new Map<string, Float32Array>();
   const mapFor = (k: Kernel) => {
@@ -48,27 +50,46 @@ async function start(root: HTMLElement) {
   let kernel = KERNELS[0];
   let previous: Kernel | null = null;
   let sweep = 0;
-  let spot = { x: 50, y: 101 };
-  /** On light paper, dark pixels need the big dots. On black, midtones need a lift to read. */
-  const tone = (k: Kernel, v: number) => (k.range === 'magnitude' ? v : light ? 1 - v : v ** 0.68);
+  let spot = { x: 75, y: 151 };
+  /** On light paper, dark pixels need the big dots, and hair is darkest of all. On black, midtones need a lift to read. */
+  const tone = (k: Kernel, v: number, i: number) =>
+    k.range === 'magnitude' ? v : light ? 1 - v * (1 - 0.55 * hair[i]) : v ** 0.68;
+
+  /** Every dot of one kernel, drawn once and reused, so a sweep only copies two slices per frame. */
+  const sheets = new Map<string, HTMLCanvasElement>();
+  function sheet(k: Kernel): HTMLCanvasElement {
+    const ready = sheets.get(k.id);
+    if (ready) return ready;
+    const c = document.createElement('canvas');
+    c.width = canvas.width;
+    c.height = canvas.height;
+    const g = c.getContext('2d')!;
+    const s = c.width / W;
+    const map = mapFor(k);
+    g.fillStyle = ink;
+    for (let i = 0; i < W * H; i++) {
+      if (mask[i] < 0.5) continue;
+      const a = s * (0.1 + 0.86 * tone(k, map[i], i));
+      g.fillRect((i % W) * s + (s - a) / 2, Math.floor(i / W) * s + (s - a) / 2, a, a);
+    }
+    sheets.set(k.id, c);
+    return c;
+  }
+
+  const mirror = document.querySelector<HTMLCanvasElement>('[data-mirror]');
 
   function draw() {
     const s = canvas.width / W;
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    const now = mapFor(kernel);
-    const old = previous && mapFor(previous);
-    ctx.fillStyle = ink;
-    for (let y = 0; y < H; y++) {
-      const fresh = y < sweep;
-      const map = fresh ? now : old;
-      const k = fresh ? kernel : previous;
-      if (!map || !k) continue;
-      for (let x = 0; x < W; x++) {
-        const i = y * W + x;
-        if (mask[i] < 0.5) continue;
-        const a = s * (0.14 + 0.82 * tone(k, map[i]));
-        ctx.fillRect(x * s + (s - a) / 2, y * s + (s - a) / 2, a, a);
-      }
+    const { width, height } = canvas;
+    const cut = Math.round(sweep) * s;
+    ctx.clearRect(0, 0, width, height);
+    if (cut > 0) ctx.drawImage(sheet(kernel), 0, 0, width, cut, 0, 0, width, cut);
+    if (previous && cut < height) ctx.drawImage(sheet(previous), 0, cut, width, height - cut, 0, cut, width, height - cut);
+    if (mirror?.offsetParent) {
+      if (mirror.width !== width) Object.assign(mirror, { width, height });
+      const m = mirror.getContext('2d')!;
+      m.clearRect(0, 0, width, height);
+      m.drawImage(canvas, 0, 0);
     }
     if (sweep < H) {
       ctx.fillStyle = hot;
@@ -76,7 +97,7 @@ async function start(root: HTMLElement) {
     }
     ctx.strokeStyle = hot;
     ctx.lineWidth = Math.max(1.5, s * 0.3);
-    ctx.strokeRect((spot.x - 1) * s, (spot.y - 1) * s, 3 * s, 3 * s);
+    ctx.strokeRect((spot.x - 1.5) * s, (spot.y - 1.5) * s, 4 * s, 4 * s);
   }
 
   const panel = document.querySelector<HTMLElement>('[data-hud]');
@@ -102,13 +123,17 @@ async function start(root: HTMLElement) {
   };
 
   const resize = () => {
-    const dpr = Math.min(2, devicePixelRatio || 1);
+    const dpr = Math.min(3, devicePixelRatio || 1);
     canvas.style.width = '';
-    const cell = Math.max(2, Math.floor((canvas.clientWidth * dpr) / W));
+    // Whole pixels per dot keep the grid even. Round up only when it barely grows.
+    const exact = (canvas.clientWidth * dpr) / W;
+    const up = Math.ceil(exact);
+    const cell = Math.max(2, up / exact < 1.05 ? up : Math.floor(exact));
     canvas.style.width = `${(cell * W) / dpr}px`;
     if (canvas.width === cell * W && canvas.height === cell * H) return;
     canvas.width = cell * W;
     canvas.height = cell * H;
+    sheets.clear();
     draw();
   };
 
@@ -144,7 +169,11 @@ async function start(root: HTMLElement) {
     paint();
   });
 
-  addEventListener('themechange', () => { readTheme(); draw(); });
+  addEventListener('themechange', () => { readTheme(); sheets.clear(); draw(); });
+  addEventListener('kernel', (e) => {
+    const next = kernelById((e as CustomEvent<string>).detail);
+    if (next !== kernel) show(next);
+  });
 
   readTheme();
   new ResizeObserver(resize).observe(root);
