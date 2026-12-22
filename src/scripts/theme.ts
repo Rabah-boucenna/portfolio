@@ -5,3 +5,9 @@ function set(theme: string, remember: boolean) {
   if (remember) try { localStorage.setItem('theme', theme); } catch { /* private mode */ }
   dispatchEvent(new CustomEvent('themechange'));
 }
+
+document.querySelector('[data-theme-toggle]')?.addEventListener('click', () => {
+  const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+  if (document.startViewTransition) document.startViewTransition(() => set(next, true));
+  else set(next, true);
+});
