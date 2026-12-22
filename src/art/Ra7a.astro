@@ -10,4 +10,7 @@ const booked = [9, 16, 17];
       <path d={`M118 ${84 + r * 62}h62M118 ${98 + r * 62}h40`} class="ink-ln bar" />
     </>
   ))}
+  {Array.from({ length: 28 }, (_, d) => (
+    <rect x={246 + (d % 4) * 28} y={52 + Math.floor(d / 4) * 36} width="22" height="28" class:list={[booked.includes(d) ? 'hot' : 'dim']} />
+  ))}
 </svg>
