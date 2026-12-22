@@ -1,1 +1,10 @@
 .tile { display: block; position: relative; padding: clamp(10px, 1.2vw, 18px); text-decoration: none; }
+.tile {
+  --c: var(--mute);
+  background:
+    linear-gradient(var(--c) 0 0) 0 0, linear-gradient(var(--c) 0 0) 100% 0,
+    linear-gradient(var(--c) 0 0) 0 100%, linear-gradient(var(--c) 0 0) 100% 100%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+}
+.tile:hover, .tile:focus-visible, .is-active > .tile { --c: var(--hot); }
