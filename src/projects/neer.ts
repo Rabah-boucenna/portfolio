@@ -8,6 +8,12 @@ const project: Project = {
   art: 'The dinar’s effective exchange rate from 2017 to 2026: a long fall to 2021, then a recovery.',
   stack: ['R', 'ARIMA', 'ARIMAX', 'Jupyter'],
   repo: 'https://github.com/Rabah-boucenna/Neer_of_-the_Algerian_Dinar',
+  facts: [
+    { value: '109', label: 'monthly observations' },
+    { value: '0.34%', label: 'mean absolute percentage error' },
+    { value: '10/10', label: 'test months inside the 95% interval' },
+  ],
+  sections: [
   ],
 };
 
