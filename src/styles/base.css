@@ -54,3 +54,6 @@ h3 { font-size: clamp(1.15rem, 1.7vw, 1.5rem); line-height: 1.2; }
 .btn:hover { border-color: var(--ink); }
 .btn.solid { background: var(--ink); border-color: var(--ink); color: var(--bg); }
 .btn.solid:hover { background: var(--hot); border-color: var(--hot); color: var(--on-hot); }
+@view-transition { navigation: auto; }
+::view-transition-group(*) { animation-duration: 0.32s; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
+::view-transition-group(bar) { z-index: 10; }
