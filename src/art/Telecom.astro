@@ -13,4 +13,8 @@ const side = (n: number) => Math.sqrt(n / 15921) * 58;
 <svg viewBox="0 0 600 400" class="art">
   {cols.map((c, i) => <text x={212 + i * 104} y="32" class="t mid">{c}</text>)}
   {rows.map(([name], r) => <text x="32" y={86 + r * 68} class="t">{name}</text>)}
+  {rows.map(([, vals], r) => vals.map((n, c) => {
+    const a = side(n);
+    return <rect x={212 + c * 104 - a / 2} y={81 + r * 68 - a / 2} width={a} height={a} class:list={[r === 0 ? 'hot' : 'ink']} />;
+  }))}
 </svg>
