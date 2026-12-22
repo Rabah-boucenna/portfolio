@@ -82,3 +82,16 @@ export function convolve(src: ArrayLike<number>, w: number, h: number, k: Kernel
   }
   return out;
 }
+
+/** Maps raw output (0..255 input scale) to 0..1 for drawing. */
+export function normalise(raw: Float32Array, range: Kernel['range']): Float32Array {
+  const out = new Float32Array(raw.length);
+  for (let i = 0; i < raw.length; i++) {
+    const v =
+      range === 'tone' ? raw[i] / 255
+      : range === 'magnitude' ? Math.abs(raw[i]) / 340
+      : 0.42 + raw[i] / 620;
+    out[i] = Math.min(1, Math.max(0, v));
+  }
+  return out;
+}
