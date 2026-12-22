@@ -61,3 +61,7 @@ h3 { font-size: clamp(1.15rem, 1.7vw, 1.5rem); line-height: 1.2; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
+@media print {
+  .bar, .hud, .field { display: none !important; }
+  body { padding: 0; }
+}
