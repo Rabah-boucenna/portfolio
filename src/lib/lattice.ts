@@ -12,3 +12,15 @@ export const mod = (a: number, n: number): number => ((a % n) + n) % n;
 export function projectAt(col: number, row: number, count: number, shift = 3): number {
   return mod(col + row * shift, count);
 }
+
+export interface Range { c0: number; c1: number; r0: number; r1: number }
+
+/** Cells overlapping the viewport when the camera centre is at (x, y). */
+export function visible(l: Lattice, x: number, y: number): Range {
+  return {
+    c0: Math.floor((x - l.viewW / 2) / l.cellW + 0.5),
+    c1: Math.floor((x + l.viewW / 2) / l.cellW + 0.5),
+    r0: Math.floor((y - l.viewH / 2) / l.cellH + 0.5),
+    r1: Math.floor((y + l.viewH / 2) / l.cellH + 0.5),
+  };
+}
