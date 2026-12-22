@@ -8,7 +8,9 @@ My portfolio: projects, experience, awards and CV. It is a static site built wit
 - **The text beside it** runs up both sides as you scroll and follows the outline of the portrait. The outline is in `src/data/silhouette.json` and the maths in [`src/lib/wrap.ts`](src/lib/wrap.ts).
 - **The work page** is an endless field you can drag, scroll, flick or move with the arrow keys. A plain list is one click away. The geometry is in [`src/lib/lattice.ts`](src/lib/lattice.ts).
 - **Concentrate on a project** and everything around it goes black, in both themes. That is [`src/scripts/spot.ts`](src/scripts/spot.ts).
-- **Most project artwork** is SVG drawn at build time from each project's own results, so it follows the dark and light themes.
+- **The project pictures** are 3D renders made in Blender from each project's own numbers and screens. The charts on the project pages are SVG drawn at build time, so they follow the dark and light themes.
+- **The GitHub calendar** keeps itself up to date: [`api/contributions.js`](api/contributions.js) reads the public calendar, at most every ten minutes, and the page refreshes from it.
+- **The animations** are in [`src/styles/motion.css`](src/styles/motion.css) and [`src/scripts/motion.ts`](src/scripts/motion.ts), and stay off for anyone who asks their device for less motion.
 
 ## Run it
 
@@ -29,14 +31,16 @@ npm run build    # static site in dist/
 | Name, links, CV path | `src/data/profile.ts` |
 | Experience, skills, education, awards | `src/data/` |
 | Projects | one file each in `src/projects/`, listed in `index.ts` |
-| Project artwork | `src/art/`, matched to a project in `src/components/Art.astro` |
+| Project pictures | `public/work/<project>-480.webp`, `-960.webp` and `-1600.webp` |
+| Project charts | `src/art/`, matched to a project in `src/components/Figure.astro` |
+| Project screens | `public/work/shots/`, listed as `shots` in the project's file |
 | Text beside the portrait | `src/data/story.ts` |
 | CV | replace `public/Boucenna_Rabah_CV.pdf` |
-| GitHub activity | `npm run sync:github` |
+| GitHub activity | automatic on Vercel; `npm run sync:github` refreshes the saved copy |
 
 ## Deploy
 
-Import the repository in Vercel and accept the defaults. On any other host, set `SITE_URL` to the public address so links and previews are correct.
+Import the repository in Vercel and accept the defaults. On any other host the GitHub calendar shows the saved copy, and you should set `SITE_URL` to the public address so links and previews are correct.
 
 ## Credits
 
