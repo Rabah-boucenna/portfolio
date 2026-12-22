@@ -19,6 +19,12 @@ const project: Project = {
         'Agencies publish their billboards and services. Companies search by category and location, then send a booking request that the agency accepts or rejects. Each side has its own dashboard, and admins verify accounts.',
       ],
     },
+    {
+      heading: 'How we built it',
+      body: [
+        'The front end is Next.js and the back end is an Express REST API on MongoDB, with token-based sign-in. We worked as an agile team in two-week sprints.',
+      ],
+    },
   ],
 };
 
