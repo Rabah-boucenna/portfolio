@@ -14,3 +14,6 @@ import room from './room';
 export const projects: Project[] = [
   tinyvision, rsa, footballIq, neer, ads, telecom, room, clinical, ra7a, floods,
 ];
+
+const featuredSlugs = ['tinyvision', 'rsa-partial-key-exposure', 'algerian-dinar-forecasting', 'football-iq'];
+export const featured: Project[] = featuredSlugs.map((slug) => projects.find((p) => p.slug === slug)!);
