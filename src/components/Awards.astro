@@ -6,7 +6,10 @@ import { awards } from '../data/awards';
   <ul class="awards">
     {awards.map((a) => (
       <li class="award">
+        <div class="award-pics">
         <img src={`/awards/${a.image}-900.webp`} srcset={`/awards/${a.image}-480.webp 480w, /awards/${a.image}-900.webp ${a.width}w`} sizes="(min-width: 900px) 36vw, (min-width: 700px) 52vw, 92vw" width={a.width} height={a.height} alt={a.alt} loading="lazy" decoding="async" />
+        {a.extra && <img src={`/awards/${a.extra.image}-900.webp`} srcset={`/awards/${a.extra.image}-480.webp 480w, /awards/${a.extra.image}-900.webp 900w`} sizes="(min-width: 900px) 36vw, (min-width: 700px) 52vw, 92vw" width={a.extra.width} height={a.extra.height} alt={a.extra.alt} loading="lazy" decoding="async" />}
+        </div>
         <div>
           <p class="place">{a.place}</p>
           <h3>{a.event}</h3>

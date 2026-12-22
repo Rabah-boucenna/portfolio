@@ -8,6 +8,8 @@ export interface Award {
   width: number;
   height: number;
   alt: string;
+  /** A second, square photo shown next to the first. */
+  extra?: { image: string; width: number; height: number; alt: string };
 }
 
 export const awards: Award[] = [
@@ -43,6 +45,7 @@ export const awards: Award[] = [
     width: 900,
     height: 654,
     alt: 'Rabah and his team on stage with their certificates and the third place trophy.',
+    extra: { image: 'exai-rabah', width: 900, height: 870, alt: 'Rabah in front of the ExAI 2026 screen.' },
   },
   {
     place: '3rd',
