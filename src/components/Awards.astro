@@ -1,0 +1,18 @@
+---
+import { awards } from '../data/awards';
+---
+<section class="section split" id="awards">
+  <h2>Awards</h2>
+  <ul class="awards">
+    {awards.map((a) => (
+      <li class="award">
+        <div>
+          <p class="place">{a.place}</p>
+          <h3>{a.event}</h3>
+          <p class="ui dim">{[a.team, a.date].filter(Boolean).join(', ')}</p>
+          <p class="text">{a.text}</p>
+        </div>
+      </li>
+    ))}
+  </ul>
+</section>
