@@ -3,6 +3,7 @@ import '../../styles/home.css';
 import '../../styles/case.css';
 import Base from '../../layouts/Base.astro';
 import Art from '../../components/Art.astro';
+import Figure from '../../components/Figure.astro';
 import { nextOf, projects, type Project } from '../../projects';
 import { profile } from '../../data/profile';
 
@@ -13,19 +14,27 @@ const next = nextOf(project);
 ---
 <Base title={`${project.title}, ${profile.name}`} description={project.line}>
   <article class="case">
-    <Art project={project} named />
-    <header class="case-head">
-      <div>
-        <h1>{project.title}</h1>
-        <p class="case-line">{project.line}</p>
-      </div>
-      <div class="case-links ui">
-        {project.repo && <a class="btn solid" href={project.repo}>Code on GitHub</a>}
-        {project.live && <a class="btn solid" href={project.live}>Open the live site</a>}
-        <a class="btn" href="/work/">All work</a>
-      </div>
-    </header>
+    <div class="case-top">
+      <Art project={project} named />
+      <header class="case-head">
+        <div>
+          <h1>{project.title}</h1>
+          <p class="case-line">{project.line}</p>
+        </div>
+        <div class="case-links ui">
+          {project.repo && <a class="btn solid" href={project.repo}>Code on GitHub</a>}
+          {project.live && <a class="btn solid" href={project.live}>Open the live site</a>}
+          <a class="btn" href="/work/">All work</a>
+        </div>
+      </header>
+    </div>
     {project.facts.length > 0 && <div class="facts">{project.facts.map((f) => <p class="fact"><b>{f.value}</b><span>{f.label}</span></p>)}</div>}
+    <Figure project={project} />
+    {project.shots && (
+      <div class:list={['shots', { tall: project.shots[0].tall }]}>
+        {project.shots.map((s) => <img src={`/work/shots/${s.src}.webp`} width={s.width} height={s.height} alt={s.alt} loading="lazy" decoding="async" />)}
+      </div>
+    )}
     <div class="case-body">
       {project.sections.map((s) => (
         <section class="split"><h2>{s.heading}</h2><div class="prose">{s.body.map((p) => <p>{p}</p>)}</div></section>
