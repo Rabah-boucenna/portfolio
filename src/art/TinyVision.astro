@@ -1,6 +1,12 @@
 ---
 // The TinyCNNv2 demo model, before and after the compiler runs.
 const before = ['conv', 'bn', 'relu', 'dw', 'bn', 'relu', '1x1', 'bn', 'add', 'pool', 'flat', 'fc', 'soft'];
+const after = [
+  { label: 'conv', from: [0, 1, 2] }, { label: 'dw', from: [3, 4, 5] }, { label: '1x1', from: [6, 7] },
+  { label: 'add', from: [8] }, { label: 'pool', from: [9] }, { label: 'fc', from: [11] }, { label: 'soft', from: [12] },
+];
+const y1 = (i: number) => 26 + i * 29;
+const mid = (f: number[]) => f.reduce((a, b) => a + y1(b), 0) / f.length;
 ---
 <svg viewBox="0 0 600 400" class="art">
 </svg>
