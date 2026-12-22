@@ -60,3 +60,22 @@ function render() {
     active = key;
   }
 }
+
+let running = false;
+function move() {
+  if (running) return;
+  running = true;
+  const step = () => {
+    const k = still.matches ? 1 : 0.14;
+    cam.x += (goal.x - cam.x) * k;
+    cam.y += (goal.y - cam.y) * k;
+    if (Math.abs(goal.x - cam.x) + Math.abs(goal.y - cam.y) < 0.3) {
+      cam.x = goal.x;
+      cam.y = goal.y;
+      running = false;
+    }
+    render();
+    if (running) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
