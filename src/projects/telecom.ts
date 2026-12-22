@@ -20,6 +20,12 @@ const project: Project = {
         'I compared four clustering algorithms on the same features: k-means, Gaussian mixtures, BIRCH and mini-batch k-means. BIRCH separated the complaints best and split them into six groups.',
       ],
     },
+    {
+      heading: 'Suggesting an action',
+      body: [
+        'A random forest reads a complaint and picks the next step, such as sending a technician, checking a bill or confirming an appointment. It gets 81.5% of the test set right.',
+      ],
+    },
   ],
 };
 
