@@ -33,3 +33,10 @@
 .fact b { display: block; font: 900 clamp(2.4rem, 5vw, 4.2rem)/0.95 var(--display); overflow-wrap: anywhere; }
 .fact span { display: block; margin-top: 8px; color: var(--dim); max-width: 26ch; }
 .edu dt { color: var(--dim); margin-bottom: 6px; }
+.calendar { width: 100%; height: auto; }
+.calendar rect { fill: var(--line); }
+.calendar .l1 { fill: color-mix(in srgb, var(--ink) 38%, var(--bg)); }
+.calendar .l2 { fill: color-mix(in srgb, var(--ink) 60%, var(--bg)); }
+.calendar .l3 { fill: color-mix(in srgb, var(--ink) 82%, var(--bg)); }
+.calendar .l4 { fill: var(--hot); }
+.calendar-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; margin-top: 16px; }
