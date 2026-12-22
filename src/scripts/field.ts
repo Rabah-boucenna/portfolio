@@ -163,6 +163,12 @@ function drop(e: PointerEvent) {
       goal.x -= drag.vx * 260;
       goal.y -= drag.vy * 260;
     }
+    if (settle) {
+      // A finger flick lands on a project, so the one that lights up is never half off the screen.
+      const n = nearest(grid, goal.x, goal.y);
+      goal.x = n.col * grid.cellW;
+      goal.y = n.row * grid.cellH;
+    }
     move();
   }
   drag = null;
