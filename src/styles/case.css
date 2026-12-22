@@ -11,3 +11,5 @@
 .case-body { display: grid; gap: clamp(40px, 5vw, 72px); margin-top: clamp(56px, 8vw, 120px); }
 .case-body h2 { font-size: clamp(1.4rem, 2.4vw, 2.1rem); }
 .case-body .prose { font-size: 1.1875rem; line-height: 1.6; }
+.next { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; margin-top: var(--section); padding-top: 24px; border-top: 1px solid var(--line); text-decoration: none; }
+.next:hover .title { color: var(--hot); }
