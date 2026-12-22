@@ -57,3 +57,7 @@ h3 { font-size: clamp(1.15rem, 1.7vw, 1.5rem); line-height: 1.2; }
 @view-transition { navigation: auto; }
 ::view-transition-group(*) { animation-duration: 0.32s; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
 ::view-transition-group(bar) { z-index: 10; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
