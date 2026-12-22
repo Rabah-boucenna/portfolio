@@ -134,3 +134,19 @@ field.addEventListener('pointermove', (e) => {
   cam.y -= dy;
   render();
 });
+
+function drop(e: PointerEvent) {
+  if (!drag || e.pointerId !== drag.id) return;
+  if (drag.moved) {
+    blockClick = true;
+    field.classList.remove('is-dragging');
+    if (!still.matches && e.timeStamp - drag.t < 60) {
+      goal.x -= drag.vx * 260;
+      goal.y -= drag.vy * 260;
+    }
+    move();
+  }
+  drag = null;
+}
+field.addEventListener('pointerup', drop);
+field.addEventListener('pointercancel', drop);
