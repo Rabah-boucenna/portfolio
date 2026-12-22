@@ -5,9 +5,12 @@ const project: Project = {
   title: 'Ads Algeria',
   domain: 'Web platform',
   line: 'Where Algerian companies find advertising agencies and book billboards.',
-  art: 'A wall of billboards, with the booked ones filled in.',
+  art: 'A billboard over a city at night, showing the platform’s sign-in page.',
   stack: ['React', 'Next.js', 'Node.js', 'MongoDB'],
   repo: 'https://github.com/Rabah-boucenna/Ads_algeria',
+  shots: [
+    { src: 'ads-login', width: 1211, height: 908, alt: 'Sign-in page with a switch between company and agency accounts.' },
+  ],
   facts: [
     { value: '3', label: 'account types: company, agency, admin' },
     { value: '4', label: 'booking states, from pending to completed' },
