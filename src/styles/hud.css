@@ -7,3 +7,4 @@
   font-style: normal; font-size: 0.75rem; font-variant-numeric: tabular-nums;
   box-shadow: 0 0 0 0.5px var(--line);
 }
+.mat-out { min-width: 46px; height: 28px; display: grid; place-items: center; background: var(--hot); color: var(--on-hot); font-variant-numeric: tabular-nums; }
