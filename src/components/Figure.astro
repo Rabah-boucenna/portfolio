@@ -1,0 +1,23 @@
+---
+import TinyVision from '../art/TinyVision.astro';
+import Rsa from '../art/Rsa.astro';
+import Neer from '../art/Neer.astro';
+import Telecom from '../art/Telecom.astro';
+import Clinical from '../art/Clinical.astro';
+import type { Project } from '../projects';
+
+/** A chart or diagram drawn at build time from the project's own results. */
+interface Props { project: Project }
+const { project } = Astro.props;
+const pieces: Record<string, typeof TinyVision> = {
+  tinyvision: TinyVision, 'rsa-partial-key-exposure': Rsa, 'algerian-dinar-forecasting': Neer,
+  'algerie-telecom-complaints': Telecom, 'clinical-notes': Clinical,
+};
+const Piece = pieces[project.slug];
+---
+{Piece && project.figure && (
+  <figure class="figure">
+    <div class="figure-art" role="img" aria-label={project.figure}><Piece /></div>
+    <figcaption class="ui dim">{project.figure}</figcaption>
+  </figure>
+)}
