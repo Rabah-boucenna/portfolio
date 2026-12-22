@@ -7,4 +7,8 @@ export const profile = {
     'I build machine learning systems end to end, from the data pipeline down to the C runtime that executes the model.',
   description:
     'Boucenna Rabah is a fourth-year AI engineering student at ENSIA in Algiers. Machine learning systems, applied cryptography and mobile apps.',
+  email: 'bcnrabah@gmail.com',
+  github: 'https://github.com/Rabah-boucenna',
+  linkedin: 'https://www.linkedin.com/in/rabah-boucenna-149394374',
+  instagram: 'https://www.instagram.com/rx_rabah/',
 } as const;
