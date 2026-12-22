@@ -1,0 +1,17 @@
+---
+import '../styles/home.css';
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import Featured from '../components/Featured.astro';
+import Awards from '../components/Awards.astro';
+import Experience from '../components/Experience.astro';
+import Skills from '../components/Skills.astro';
+import Education from '../components/Education.astro';
+import Contributions from '../components/Contributions.astro';
+import Contact from '../components/Contact.astro';
+import { profile } from '../data/profile';
+---
+<Base title={`${profile.name}, AI engineering student`} description={profile.description}>
+  <Hero />
+</Base>
