@@ -17,3 +17,10 @@
 .art .fill { fill: color-mix(in srgb, var(--hot) 22%, transparent); }
 .art .box { fill: var(--bg); stroke: var(--mute); }
 .art .hot-box { fill: var(--hot); stroke: var(--hot); }
+.art .ln { fill: none; stroke: var(--mute); stroke-width: 1.25; }
+.art .ink-ln { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+.art .hot-ln { fill: none; stroke: var(--hot); stroke-width: 1.5; }
+.art .thick { stroke-width: 3; stroke-linejoin: round; }
+.art .dash { stroke-dasharray: 5 5; }
+.art .bar { stroke-width: 5; }
+.art .cut { fill: none; stroke: var(--on-hot); stroke-width: 4; }
