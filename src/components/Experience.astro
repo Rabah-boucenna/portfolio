@@ -10,6 +10,10 @@ import { jobs } from '../data/experience';
           <h3 class="title">{j.company}</h3>
           <p class="when ui">{[j.from, j.to].filter(Boolean).join(' to ')}, {j.place}</p>
         </div>
+        <div>
+          <p class="ui" style="margin-bottom: 14px">{j.role}</p>
+          <ul>{j.points.map((p) => <li>{p}</li>)}</ul>
+        </div>
       </article>
     ))}
   </div>
