@@ -1,0 +1,7 @@
+---
+const phones = [64, 232, 400];
+const booked = [9, 16, 17];
+---
+<svg viewBox="0 0 600 400" class="art">
+  {phones.map((x, i) => <rect x={x} y={i === 1 ? 30 : 54} width="136" height="292" class="box" />)}
+</svg>
