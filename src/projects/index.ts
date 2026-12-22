@@ -17,3 +17,7 @@ export const projects: Project[] = [
 
 const featuredSlugs = ['tinyvision', 'rsa-partial-key-exposure', 'algerian-dinar-forecasting', 'football-iq'];
 export const featured: Project[] = featuredSlugs.map((slug) => projects.find((p) => p.slug === slug)!);
+
+export const numberOf = (p: Project): string => String(projects.indexOf(p) + 1).padStart(2, '0');
+export const nextOf = (p: Project): Project => projects[(projects.indexOf(p) + 1) % projects.length];
+export type { Project };
