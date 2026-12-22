@@ -31,3 +31,9 @@
 .is-dragging .tile { scale: 0.96; }
 .cell .tile-line { display: none; }
 .field:has(.tile:hover) .is-active .tile:not(:hover) { opacity: 0.55; }
+.cursor {
+  position: fixed; z-index: 3; left: 0; top: 0; padding: 5px 9px;
+  background: var(--hot); color: var(--on-hot);
+  opacity: 0; pointer-events: none; transition: opacity 0.15s;
+}
+.cursor.on { opacity: 1; }
