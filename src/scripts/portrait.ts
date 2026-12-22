@@ -129,6 +129,8 @@ async function start(root: HTMLElement) {
     requestAnimationFrame(step);
   }
 
+  buttons.forEach((b) => b.addEventListener('click', () => show(kernelById(b.dataset.kernel!))));
+
   readTheme();
   new ResizeObserver(resize).observe(canvas);
   resize();
