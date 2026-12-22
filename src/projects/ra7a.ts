@@ -5,7 +5,7 @@ const project: Project = {
   title: 'Ra7a',
   domain: 'Mobile app',
   line: 'Connects homeowners with people who can fix, clean or install things.',
-  art: 'The Ra7a app asking who you are: a homeowner looking for help, or a service provider offering skills.',
+  art: 'A phone in a small neighbourhood, showing the Ra7a app asking who you are: a homeowner or a service provider.',
   stack: ['Flutter', 'Dart', 'Node.js'],
   facts: [
     { value: '2', label: 'sides: homeowners and providers' },
