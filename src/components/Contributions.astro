@@ -9,5 +9,8 @@ const date = new Date(`${data.to}T00:00:00Z`).toLocaleDateString('en-GB', { day:
 <section class="section split" id="github">
   <h2>On GitHub</h2>
   <div>
+    <svg class="calendar" viewBox={`0 0 ${weeks * 12 - 3} 81`} role="img" aria-label={`GitHub activity over the last year: ${data.total} contributions.`}>
+      {days.map((l, i) => <rect x={Math.floor((i + lead) / 7) * 12} y={((i + lead) % 7) * 12} width="9" height="9" class={l ? `l${l}` : undefined} />)}
+    </svg>
   </div>
 </section>
