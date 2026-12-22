@@ -19,6 +19,12 @@ const project: Project = {
         'Name a player from a silhouette, from the clubs they played for, from their stats, or from clues that get easier one by one. The fewer clues you need, the more points you get. A daily challenge keeps your streak alive.',
       ],
     },
+    {
+      heading: 'Where it stands',
+      body: [
+        'The game is in active development. The quiz modes, scoring, profiles and achievements come first. Online leaderboards and a real back end are next.',
+      ],
+    },
   ],
 };
 
