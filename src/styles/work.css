@@ -8,3 +8,11 @@
 .switch button { min-height: 44px; padding: 0 14px; border: 1px solid var(--mute); color: var(--dim); }
 .switch button + button { border-left: 0; }
 .switch button[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.field { display: none; }
+.js[data-view='field'] .field {
+  display: block; position: fixed; inset: 0 0 var(--bar-safe) 0; overflow: hidden;
+  cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none;
+}
+.js[data-view='field'] .field.is-dragging { cursor: grabbing; }
+.js[data-view='field'] .work-list { display: none; }
+.js[data-view='field'] body { overflow: hidden; }
