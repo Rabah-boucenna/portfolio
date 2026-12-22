@@ -18,4 +18,6 @@ const pts = runs.map(([m, s]) => [x(m), y(s)] as const);
   {pts.map(([a, b]) => <rect x={a - 4.5} y={b - 4.5} width="9" height="9" class="hot" />)}
   {runs.map(([m]) => <text x={x(m)} y="348" class="t mid">{m}</text>)}
   <text x="60" y="376" class="t">leaked bits</text>
+  <text x="50" y="323" class="t end">0/4</text>
+  <text x="50" y="79" class="t end">4/4</text>
 </svg>
