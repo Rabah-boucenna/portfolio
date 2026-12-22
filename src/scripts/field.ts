@@ -161,3 +161,19 @@ field.addEventListener('click', (e) => {
   tile?.querySelector<HTMLElement>('.art-frame')?.style.setProperty('view-transition-name', 'art');
   remember();
 });
+
+const arrows: Record<string, [number, number]> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+field.addEventListener('keydown', (e) => {
+  const dir = arrows[e.key];
+  if (dir) {
+    e.preventDefault();
+    const n = nearest(grid, goal.x, goal.y);
+    goal.x = (n.col + dir[0]) * grid.cellW;
+    goal.y = (n.row + dir[1]) * grid.cellH;
+    const tile = tiles[projectAt(n.col + dir[0], n.row + dir[1], tiles.length)];
+    live.textContent = tile.dataset.title ?? '';
+    move();
+  } else if (e.key === 'Enter') {
+    cells.get(active)?.querySelector<HTMLAnchorElement>('.tile')?.click();
+  }
+});
