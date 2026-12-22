@@ -24,3 +24,7 @@ export function visible(l: Lattice, x: number, y: number): Range {
     r1: Math.floor((y + l.viewH / 2) / l.cellH + 0.5),
   };
 }
+
+export function nearest(l: Lattice, x: number, y: number): { col: number; row: number } {
+  return { col: Math.round(x / l.cellW) + 0, row: Math.round(y / l.cellH) + 0 };
+}
