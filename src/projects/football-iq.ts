@@ -13,6 +13,12 @@ const project: Project = {
     { value: 'Android', label: 'first target platform' },
   ],
   sections: [
+    {
+      heading: 'The game',
+      body: [
+        'Name a player from a silhouette, from the clubs they played for, from their stats, or from clues that get easier one by one. The fewer clues you need, the more points you get. A daily challenge keeps your streak alive.',
+      ],
+    },
   ],
 };
 
