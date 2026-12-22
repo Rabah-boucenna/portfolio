@@ -10,3 +10,4 @@ const days = [...html.matchAll(/<td[^>]*data-date="([\d-]+)"[^>]*data-level="(\d
   .map((m) => ({ date: m[1], level: m[2] }))
   .sort((a, b) => a.date.localeCompare(b.date));
 const total = html.match(/([\d,]+)\s+contributions?\s+in the last year/)?.[1].replaceAll(',', '');
+if (days.length < 300 || !total) throw new Error('The calendar markup changed. Snapshot left as it was.');
