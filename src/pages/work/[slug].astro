@@ -1,0 +1,24 @@
+---
+import '../../styles/home.css';
+import '../../styles/case.css';
+import Base from '../../layouts/Base.astro';
+import Art from '../../components/Art.astro';
+import { nextOf, projects, type Project } from '../../projects';
+import { profile } from '../../data/profile';
+
+export const getStaticPaths = () => projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
+interface Props { project: Project }
+const { project } = Astro.props;
+const next = nextOf(project);
+---
+<Base title={`${project.title}, ${profile.name}`} description={project.line}>
+  <article class="case">
+    <Art project={project} named />
+    <header class="case-head">
+      <div>
+        <h1>{project.title}</h1>
+        <p class="case-line">{project.line}</p>
+      </div>
+    </header>
+  </article>
+</Base>
