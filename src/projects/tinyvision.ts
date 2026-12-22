@@ -21,6 +21,12 @@ const project: Project = {
         'A memory planner works out how long every activation lives and packs them all into one arena, so the runtime makes a single allocation for activations and reuses it for the whole model.',
       ],
     },
+    {
+      heading: 'The runtime',
+      body: [
+        'The result is one binary file that a small C engine loads and executes. There are four convolution kernels: a general one, a depthwise one, a direct 1×1 and an im2col version. The compiler has already chosen between them, so the engine never has to decide.',
+      ],
+    },
   ],
 };
 
