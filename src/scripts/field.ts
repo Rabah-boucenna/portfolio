@@ -106,3 +106,31 @@ field.addEventListener('wheel', (e) => {
   goal.y += (e.shiftKey && !e.deltaX ? 0 : e.deltaY) * unit;
   move();
 }, { passive: false });
+
+let drag: { id: number; x: number; y: number; moved: boolean; vx: number; vy: number; t: number } | null = null;
+let blockClick = false;
+
+field.addEventListener('pointerdown', (e) => {
+  if (e.button !== 0 || drag) return;
+  blockClick = false;
+  drag = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: false, vx: 0, vy: 0, t: e.timeStamp };
+});
+
+field.addEventListener('pointermove', (e) => {
+  if (!drag || e.pointerId !== drag.id) return;
+  const dx = e.clientX - drag.x;
+  const dy = e.clientY - drag.y;
+  if (!drag.moved) {
+    if (Math.hypot(dx, dy) < 6) return;
+    drag.moved = true;
+    field.setPointerCapture(e.pointerId);
+    field.classList.add('is-dragging');
+  }
+  const dt = Math.max(1, e.timeStamp - drag.t);
+  Object.assign(drag, { x: e.clientX, y: e.clientY, t: e.timeStamp, vx: dx / dt, vy: dy / dt });
+  goal.x -= dx;
+  goal.y -= dy;
+  cam.x -= dx;
+  cam.y -= dy;
+  render();
+});
