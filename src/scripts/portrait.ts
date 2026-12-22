@@ -2,6 +2,10 @@ import { KERNELS, convolve, dot, kernelById, normalise, patchAt, type Kernel } f
 
 const W = 192;
 const H = 216;
+/** How strong a response has to be before it is drawn. */
+const EDGE = 0.36;
+/** The eyes, nose and mouth stay as photographed: coloured edges there spoil a face. */
+const onFace = (i: number) => (((i % W) - 94) / 27) ** 4 + ((Math.floor(i / W) - 75) / 38) ** 4 < 1;
 
 /** The image keeps brightness in red, the cut-out mask in green and where the hair is in blue. */
 async function load(src: string): Promise<{ lum: Float32Array; mask: Float32Array; hair: Float32Array }> {
@@ -51,9 +55,15 @@ async function start(root: HTMLElement) {
   let previous: Kernel | null = null;
   let sweep = 0;
   let spot = { x: 75, y: 151 };
-  /** On light paper, dark pixels need the big dots, and hair is darkest of all. On black, midtones need a lift to read. */
-  const tone = (k: Kernel, v: number, i: number) =>
-    k.range === 'magnitude' ? v : light ? 1 - v * (1 - 0.55 * hair[i]) : v ** 0.68;
+  /** The photo itself. On light paper, dark pixels need the big dots, and hair is darkest of all. On black, midtones need a lift to read. */
+  const face = (v: number, i: number) => (light ? 1 - v * (1 - 0.55 * hair[i]) : v ** 0.62);
+  /** The dot under every kernel. Emboss relights the photo; edge detectors leave it as it is and draw on top. */
+  const tone = (k: Kernel, i: number) => {
+    const base = face(lum[i] / 255, i);
+    if (k.range !== 'signed') return base;
+    const relief = (mapFor(k)[i] - 0.42) * (light ? -1 : 1);
+    return Math.min(1, Math.max(0.08, base + relief * 0.75));
+  };
 
   /** Every dot of one kernel, drawn once and reused, so a sweep only copies two slices per frame. */
   const sheets = new Map<string, HTMLCanvasElement>();
@@ -65,12 +75,17 @@ async function start(root: HTMLElement) {
     c.height = canvas.height;
     const g = c.getContext('2d')!;
     const s = c.width / W;
-    const map = mapFor(k);
-    g.fillStyle = ink;
-    for (let i = 0; i < W * H; i++) {
-      if (mask[i] < 0.5) continue;
-      const a = s * (0.1 + 0.86 * tone(k, map[i], i));
+    const dab = (i: number, v: number) => {
+      const a = s * (0.1 + 0.86 * v);
       g.fillRect((i % W) * s + (s - a) / 2, Math.floor(i / W) * s + (s - a) / 2, a, a);
+    };
+    g.fillStyle = ink;
+    for (let i = 0; i < W * H; i++) if (mask[i] >= 0.5) dab(i, tone(k, i));
+    if (k.range === 'magnitude') {
+      // What the kernel found, in colour over the photo, so the face stays lit under every filter.
+      const map = mapFor(k);
+      g.fillStyle = hot;
+      for (let i = 0; i < W * H; i++) if (mask[i] >= 0.5 && map[i] > EDGE && !onFace(i)) dab(i, 0.55 + 0.45 * map[i]);
     }
     sheets.set(k.id, c);
     return c;
