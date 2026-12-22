@@ -1,0 +1,16 @@
+---
+import '../../styles/work.css';
+import Base from '../../layouts/Base.astro';
+import ProjectTile from '../../components/ProjectTile.astro';
+import { projects } from '../../projects';
+import { profile } from '../../data/profile';
+---
+<Base title={`Work, ${profile.name}`} description="Ten projects: a CNN compiler, an RSA attack, forecasting, data mining, web platforms and mobile apps.">
+  <div class="work-head">
+    <div>
+      <h1 class="title">Work</h1>
+      <p class="ui">{projects.length} projects. Drag, scroll or use the arrow keys.</p>
+    </div>
+  </div>
+  <ul class="work-list" data-list>{projects.map((p) => <li><ProjectTile project={p} /></li>)}</ul>
+</Base>
