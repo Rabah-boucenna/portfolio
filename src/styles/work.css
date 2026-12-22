@@ -1,4 +1,4 @@
-.work-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 16px var(--gap); padding: 20px var(--gutter); }
+.work-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px var(--gap); padding: 20px var(--gutter); }
 .touch-hint, [data-view='list'] .mouse-hint { display: none; }
 @media (pointer: coarse) { .touch-hint { display: inline; } .mouse-hint, [data-view='list'] .touch-hint { display: none; } }
 .work-head p { max-width: 44ch; margin-top: 8px; color: var(--dim); }
