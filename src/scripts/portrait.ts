@@ -70,6 +70,10 @@ async function start(root: HTMLElement) {
         ctx.fillRect(x * s + (s - a) / 2, y * s + (s - a) / 2, a, a);
       }
     }
+    if (sweep < H) {
+      ctx.fillStyle = hot;
+      ctx.fillRect(0, sweep * s, canvas.width, Math.max(1, s * 0.35));
+    }
   }
 
   readTheme();
