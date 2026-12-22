@@ -141,6 +141,8 @@ async function start(root: HTMLElement) {
     paint();
   });
 
+  addEventListener('themechange', () => { readTheme(); draw(); });
+
   readTheme();
   new ResizeObserver(resize).observe(canvas);
   resize();
