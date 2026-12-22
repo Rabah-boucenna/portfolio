@@ -79,3 +79,21 @@ function move() {
   };
   requestAnimationFrame(step);
 }
+
+function measure() {
+  const viewW = field.clientWidth;
+  const viewH = field.clientHeight;
+  if (!viewW || (viewW === grid.viewW && viewH === grid.viewH)) return;
+  const col = cam.x / grid.cellW;
+  const row = cam.y / grid.cellH;
+  Object.assign(grid, { viewW, viewH }, cellSize(viewW, viewH));
+  field.style.setProperty('--cw', `${grid.cellW}px`);
+  field.style.setProperty('--ch', `${grid.cellH}px`);
+  goal.x = cam.x = col * grid.cellW;
+  goal.y = cam.y = row * grid.cellH;
+  for (const el of cells.values()) el.remove();
+  cells.clear();
+  spare.clear();
+  active = '';
+  render();
+}
