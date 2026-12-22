@@ -3,3 +3,15 @@ body, h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
 img, svg, canvas { display: block; max-width: 100%; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+html {
+  background: var(--bg);
+  scrollbar-color: var(--mute) var(--bg);
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  min-height: 100svh;
+  padding-bottom: var(--bar-safe);
+  color: var(--ink);
+  font: 400 1.0625rem/1.55 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
