@@ -12,6 +12,12 @@ const project: Project = {
     { value: '1', label: 'unified dataset at the end' },
   ],
   sections: [
+    {
+      heading: 'One dataset from many',
+      body: [
+        'Flood records come from different places and rarely agree on format. This pipeline ingests each source, brings the records into a common shape and merges them, so the analysis can start from a single clean dataset.',
+      ],
+    },
   ],
 };
 
