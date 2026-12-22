@@ -34,3 +34,5 @@ h2, h3, .title {
 }
 h2, .title { font-size: clamp(1.7rem, 3.4vw, 3.1rem); line-height: 1.08; }
 h3 { font-size: clamp(1.15rem, 1.7vw, 1.5rem); line-height: 1.2; }
+.prose { max-width: 62ch; text-wrap: pretty; }
+.prose > * + * { margin-top: 1.1em; }
