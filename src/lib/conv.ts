@@ -73,3 +73,12 @@ export function dot(patch: readonly number[], weights: readonly number[]): numbe
   for (let i = 0; i < 9; i++) sum += patch[i] * weights[i];
   return sum;
 }
+
+/** Cross-correlation, which is what every deep learning framework calls a convolution. */
+export function convolve(src: ArrayLike<number>, w: number, h: number, k: Kernel): Float32Array {
+  const out = new Float32Array(w * h);
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) out[y * w + x] = dot(patchAt(src, w, h, x, y), k.weights);
+  }
+  return out;
+}
