@@ -13,3 +13,4 @@
 .kernels button:hover { color: var(--ink); border-color: var(--mute); }
 .kernels button[aria-pressed='true'] { color: var(--ink); border-color: var(--hot); }
 @media (pointer: coarse) { .kernels button { min-height: 44px; } }
+.hud-note { color: var(--dim); min-height: 3em; }
