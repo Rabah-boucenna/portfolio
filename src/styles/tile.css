@@ -8,3 +8,7 @@
   background-repeat: no-repeat;
 }
 .tile:hover, .tile:focus-visible, .is-active > .tile { --c: var(--hot); }
+.tile-meta { display: flex; justify-content: space-between; gap: 16px; padding-top: 12px; }
+.tile-meta b { font-weight: 500; }
+.tile-meta span { color: var(--dim); white-space: nowrap; }
+.tile-line { margin-top: 6px; color: var(--dim); font-size: 1rem; line-height: 1.4; max-width: 46ch; }
