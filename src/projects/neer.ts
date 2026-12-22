@@ -20,6 +20,13 @@ const project: Project = {
         'The nominal effective exchange rate measures the dinar against a basket of trading partners instead of one currency. The Bank for International Settlements publishes it monthly. I used January 2017 to January 2026.',
       ],
     },
+    {
+      heading: 'Two models',
+      body: [
+        'The series drifts, so I differenced it once and fitted an ARIMA(1,1,0). It passed every residual check except normality, because of two shocks in April and December 2020.',
+        'Adding a COVID-19 intervention term fixed that. The ARIMAX version lowered the AIC from 291.0 to 279.2, and its residuals look normal.',
+      ],
+    },
   ],
 };
 
