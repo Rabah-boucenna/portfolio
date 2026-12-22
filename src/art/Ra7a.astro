@@ -4,4 +4,10 @@ const booked = [9, 16, 17];
 ---
 <svg viewBox="0 0 600 400" class="art">
   {phones.map((x, i) => <rect x={x} y={i === 1 ? 30 : 54} width="136" height="292" class="box" />)}
+  {[0, 1, 2, 3].map((r) => (
+    <>
+      <rect x="78" y={76 + r * 62} width="30" height="30" class:list={[r === 1 ? 'hot' : 'ink']} />
+      <path d={`M118 ${84 + r * 62}h62M118 ${98 + r * 62}h40`} class="ink-ln bar" />
+    </>
+  ))}
 </svg>
