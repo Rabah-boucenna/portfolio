@@ -19,5 +19,10 @@ import { profile } from '../../data/profile';
       <button type="button" data-set-view="list" aria-pressed="false">List</button>
     </div>
   </div>
+  <div class="field" data-field tabindex="0" role="group" aria-label="Project field. Move with the arrow keys and press Enter to open the project in the centre.">
+    <div class="plane"></div>
+  </div>
+  <p class="sr" role="status" data-live></p>
+  <div class="cursor ui" aria-hidden="true">Open</div>
   <ul class="work-list" data-list>{projects.map((p) => <li><ProjectTile project={p} /></li>)}</ul>
 </Base>
