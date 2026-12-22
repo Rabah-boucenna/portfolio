@@ -24,3 +24,8 @@
 .art .dash { stroke-dasharray: 5 5; }
 .art .bar { stroke-width: 5; }
 .art .cut { fill: none; stroke: var(--on-hot); stroke-width: 4; }
+.art .t { font: 400 14px var(--mono); font-stretch: 75%; fill: var(--dim); }
+.art .t-on { fill: var(--on-hot); }
+.art .mid { text-anchor: middle; }
+.art .end { text-anchor: end; }
+.art .gone { opacity: 0.45; }
