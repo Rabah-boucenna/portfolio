@@ -131,6 +131,16 @@ async function start(root: HTMLElement) {
 
   buttons.forEach((b) => b.addEventListener('click', () => show(kernelById(b.dataset.kernel!))));
 
+  canvas.addEventListener('pointermove', (e) => {
+    const r = canvas.getBoundingClientRect();
+    const x = Math.floor(((e.clientX - r.left) / r.width) * W);
+    const y = Math.floor(((e.clientY - r.top) / r.height) * H);
+    if (x === spot.x && y === spot.y) return;
+    spot = { x: Math.min(W - 2, Math.max(1, x)), y: Math.min(H - 2, Math.max(1, y)) };
+    readout();
+    paint();
+  });
+
   readTheme();
   new ResizeObserver(resize).observe(canvas);
   resize();
