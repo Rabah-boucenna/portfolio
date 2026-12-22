@@ -1,0 +1,17 @@
+---
+import { profile } from '../data/profile';
+const path = Astro.url.pathname;
+const links = [
+  { href: '/', label: 'Index', on: path === '/' },
+  { href: '/work/', label: 'Work', on: path.startsWith('/work') },
+  { href: '/#experience', label: 'Experience', on: false, wide: true },
+  { href: '/#skills', label: 'Skills', on: false, wide: true },
+];
+---
+<header class="bar ui">
+  <nav aria-label="Main">
+    {links.map((l) => <a href={l.href} class:list={[l.wide && 'wide']} aria-current={l.on ? 'page' : undefined} data-astro-prefetch>{l.label}</a>)}
+  </nav>
+  <div class="bar-end">
+  </div>
+</header>
