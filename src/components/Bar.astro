@@ -11,6 +11,7 @@ const links = [
 <header class="bar ui">
   <nav aria-label="Main">
     {links.map((l) => <a href={l.href} class:list={[l.wide && 'wide']} aria-current={l.on ? 'page' : undefined} data-astro-prefetch>{l.label}</a>)}
+    <a href={profile.cv} download aria-label="Download my CV as a PDF">CV</a>
   </nav>
   <div class="bar-end">
   </div>
