@@ -3,8 +3,9 @@ export interface Job {
   role: string;
   from: string;
   to: string;
-  place: string;
+  place?: string;
   points: string[];
+  photos?: { src: string; alt: string }[];
 }
 
 export const jobs: Job[] = [
@@ -38,5 +39,16 @@ export const jobs: Job[] = [
     to: '',
     place: 'Algiers',
     points: ['Leads the club’s security activities and runs security workshops for students.'],
+  },
+  {
+    company: 'Hack & Train',
+    role: 'Mentor and security challenge author',
+    from: 'SecAI event',
+    to: '',
+    points: ['Wrote security challenges for the event and mentored the participants.'],
+    photos: [
+      { src: 'hack-train-mentors', alt: 'Rabah, second from left, holding a Hack & Train certificate next to four others.' },
+      { src: 'hack-train-group', alt: 'The Hack & Train group on stage with their certificates.' },
+    ],
   },
 ];
