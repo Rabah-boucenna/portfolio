@@ -2,6 +2,7 @@
 import '../styles/home.css';
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
+import Story from '../components/Story.astro';
 import About from '../components/About.astro';
 import Featured from '../components/Featured.astro';
 import Awards from '../components/Awards.astro';
@@ -13,7 +14,10 @@ import Contact from '../components/Contact.astro';
 import { profile } from '../data/profile';
 ---
 <Base title={`${profile.name}, AI engineering student`} description={profile.description}>
-  <Hero />
+  <div class="stage" data-stage>
+    <Hero />
+    <Story />
+  </div>
   <About />
   <Featured />
   <Experience />

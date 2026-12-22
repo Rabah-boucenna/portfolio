@@ -1,0 +1,32 @@
+.stage { position: relative; }
+.story { position: relative; z-index: 2; pointer-events: none; overflow-x: clip; }
+.story p, .story .word { font: 400 clamp(0.8125rem, 0.98vw, 1.0625rem)/1.5 var(--mono); font-stretch: 75%; letter-spacing: -0.02em; }
+.story .line { display: block; width: fit-content; margin-block: 0.75em; will-change: transform; }
+.story .word { font: 900 clamp(4rem, 8vw, 8.5rem)/0.8 var(--display); letter-spacing: 0; text-transform: uppercase; }
+.story p + p { margin-top: 3.2em; }
+.story h2 { margin-bottom: 40px; }
+
+/* Wide: the portrait stays pinned and the text runs up both sides of it. */
+@media (min-width: 1024px) {
+  .stage .hero { position: sticky; top: 0; }
+  /* Leaves room for the longest line on both sides. */
+  .stage .conv canvas { width: min(71svh, 45vw, 100vw - 640px, 835px); }
+  .story { display: grid; grid-template-columns: 1fr 1fr; padding: 6vh var(--gutter) 34vh; }
+  .story-figure { display: none; }
+  .story .half:first-of-type .line, .story .half:nth-child(2) .line { margin-left: auto; text-align: right; }
+  .story .half:nth-child(3) { margin-top: 24vh; }
+  .stage :is(.hero-intro, .hud, .name) { opacity: calc(1 - var(--p, 0) * 1.7); }
+  .stage[data-gone] :is(.hero-intro, .hud) { visibility: hidden; }
+}
+
+/* Narrow: the same text slides in from both sides, over the portrait. */
+@media (max-width: 1023.98px) {
+  .story { padding: 14vh var(--gutter) 10vh; }
+  .story p, .story .word { font-size: clamp(1rem, 4.3vw, 1.35rem); }
+  .story .word { font-size: 25vw; }
+  .story-figure { position: sticky; top: 8svh; height: 0; }
+  .story-figure canvas { width: min(100%, 62svh); height: auto; margin-inline: auto; opacity: 0.26; mask-image: linear-gradient(#000 60%, transparent 96%); }
+  .story .half { position: relative; }
+  .story .half + .half { margin-top: 18vh; }
+  .story .half:nth-child(3) .line { margin-left: auto; text-align: right; }
+}

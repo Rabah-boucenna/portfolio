@@ -1,0 +1,16 @@
+---
+import '../styles/story.css';
+import { story } from '../data/story';
+---
+<section class="story" data-story aria-label="What I build and what I break">
+  <div class="story-figure" aria-hidden="true"><canvas data-mirror width="384" height="432"></canvas></div>
+  {story.map((half) => (
+    <div class="half">
+      <h2><span class="line word" aria-hidden="true">{half.word}</span><span class="sr">{half.title}</span></h2>
+      {half.lines.map((group) => <p>{group.map((line) => <><span class="line">{line}</span>{' '}</>)}</p>)}
+    </div>
+  ))}
+</section>
+<script>
+  import '../scripts/story';
+</script>
