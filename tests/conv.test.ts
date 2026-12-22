@@ -33,3 +33,8 @@ test('normalised output stays between 0 and 1', () => {
     assert.ok(out.every((v) => v >= 0 && v <= 1), k.id);
   }
 });
+
+test('unknown kernels fall back to identity', () => {
+  assert.equal(kernelById('nope').id, 'identity');
+  assert.equal(dot([1, 2, 3, 4, 5, 6, 7, 8, 9], KERNELS[0].weights), 5);
+});
