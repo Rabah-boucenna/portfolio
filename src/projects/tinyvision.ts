@@ -27,6 +27,12 @@ const project: Project = {
         'The result is one binary file that a small C engine loads and executes. There are four convolution kernels: a general one, a depthwise one, a direct 1×1 and an im2col version. The compiler has already chosen between them, so the engine never has to decide.',
       ],
     },
+    {
+      heading: 'How I know it is right',
+      body: [
+        'Every stage is compared with PyTorch on the same random input and fails loudly if any value is off by 1e-4 or more. Turning every optimization off gives the same answer, which shows the passes only change speed and memory.',
+      ],
+    },
   ],
 };
 
