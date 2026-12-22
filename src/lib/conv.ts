@@ -40,3 +40,11 @@ const laplacian: Kernel = {
   range: 'magnitude',
   note: 'Fires on edges in every direction.',
 };
+
+const emboss: Kernel = {
+  id: 'emboss',
+  label: 'Emboss',
+  weights: [-2, -1, 0, -1, 0, 1, 0, 1, 2],
+  range: 'signed',
+  note: 'Lights the image from one corner.',
+};
