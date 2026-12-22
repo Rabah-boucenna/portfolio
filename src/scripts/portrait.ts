@@ -35,6 +35,16 @@ async function start(root: HTMLElement) {
     return m;
   };
 
+  let ink = '';
+  let hot = '';
+  let light = false;
+  const readTheme = () => {
+    const s = getComputedStyle(document.documentElement);
+    ink = s.getPropertyValue('--ink').trim();
+    hot = s.getPropertyValue('--hot').trim();
+    light = document.documentElement.dataset.theme === 'light';
+  };
+
   }
 
   readTheme();
