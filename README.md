@@ -19,3 +19,14 @@ npm test         # unit tests
 npm run check    # types
 npm run build    # static site in dist/
 ```
+
+## Change the content
+
+| What | Where |
+| --- | --- |
+| Name, links, CV path | `src/data/profile.ts` |
+| Experience, skills, education, awards | `src/data/` |
+| Projects | one file each in `src/projects/`, listed in `index.ts` |
+| Project artwork | `src/art/`, matched to a project in `src/components/Art.astro` |
+| CV | replace `public/Boucenna_Rabah_CV.pdf` |
+| GitHub activity | `npm run sync:github` |
