@@ -6,3 +6,10 @@
   view-transition-name: bar;
 }
 .bar nav, .bar-end { display: flex; align-items: stretch; }
+.bar nav a {
+  display: flex; align-items: center; padding: 0 clamp(8px, 1vw, 14px);
+  color: var(--dim); text-decoration: none; white-space: nowrap;
+}
+.bar nav a:first-child { margin-left: calc(clamp(8px, 1vw, 14px) * -1); }
+.bar nav a:hover, .bar nav a[aria-current] { color: var(--ink); }
+.bar nav a[aria-current]::before { content: ''; width: 7px; height: 7px; margin-right: 7px; background: var(--hot); }
