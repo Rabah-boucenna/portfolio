@@ -28,4 +28,9 @@
   --display: 'Doto', 'Martian Mono', ui-monospace, monospace;
   --mono: 'Martian Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
   --sans: 'Instrument Sans', system-ui, 'Segoe UI', sans-serif;
+  --gutter: clamp(16px, 2.2vw, 36px);
+  --gap: clamp(16px, 2vw, 32px);
+  --section: clamp(88px, 13vw, 200px);
+  --bar-h: 48px;
+  --bar-safe: calc(var(--bar-h) + env(safe-area-inset-bottom, 0px));
 }
