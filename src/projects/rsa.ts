@@ -27,6 +27,12 @@ const project: Project = {
         'The LLL reduction is my own and runs on exact fractions instead of floating point. It is slower, but rounding can never break an attack that should have worked.',
       ],
     },
+    {
+      heading: 'What the experiment shows',
+      body: [
+        'On 128-bit keys the theory puts the threshold at 32 bits. Up to 36 leaked bits the attack failed four times out of four. At 40 bits it worked every time. The notebook ends with an intercepted message decrypted using the recovered key.',
+      ],
+    },
   ],
 };
 
