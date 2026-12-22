@@ -9,3 +9,6 @@
   .featured > :nth-child(4n + 2), .featured > :nth-child(4n + 3) { grid-column: span 5; }
 }
 .head-row { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px; }
+.awards { display: grid; gap: clamp(40px, 6vw, 88px); }
+.award { display: grid; gap: 18px var(--gap); }
+@media (min-width: 700px) { .award { grid-template-columns: minmax(0, 5fr) minmax(0, 4fr); align-items: end; } }
