@@ -12,6 +12,13 @@ const project: Project = {
     { value: '3', label: 'core flows: request, book, chat' },
   ],
   sections: [
+    {
+      heading: 'From problem to appointment',
+      body: [
+        'A homeowner describes what they need, a provider picks up the request, and the two agree on a time without leaving the app. Booking, messaging and request tracking all live in one place.',
+        'The app is written in Flutter, with a Node.js back end.',
+      ],
+    },
   ],
 };
 
