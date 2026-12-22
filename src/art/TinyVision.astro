@@ -9,4 +9,7 @@ const y1 = (i: number) => 26 + i * 29;
 const mid = (f: number[]) => f.reduce((a, b) => a + y1(b), 0) / f.length;
 ---
 <svg viewBox="0 0 600 400" class="art">
+  {after.map((n) => n.from.map((i) => (
+    <path d={`M218 ${y1(i)}C300 ${y1(i)} 300 ${mid(n.from)} 382 ${mid(n.from)}`} class:list={['ln', n.from.length > 1 && 'hot-ln']} />
+  )))}
 </svg>
