@@ -8,3 +8,6 @@
 .case-links { display: flex; flex-wrap: wrap; gap: 8px; }
 @media (min-width: 900px) { .case-links { justify-content: flex-end; } }
 .case .facts { margin-top: clamp(40px, 6vw, 88px); padding-top: 24px; border-top: 1px solid var(--line); }
+.case-body { display: grid; gap: clamp(40px, 5vw, 72px); margin-top: clamp(56px, 8vw, 120px); }
+.case-body h2 { font-size: clamp(1.4rem, 2.4vw, 2.1rem); }
+.case-body .prose { font-size: 1.1875rem; line-height: 1.6; }
