@@ -5,7 +5,8 @@ const project: Project = {
   title: 'Medical specialty classification',
   domain: 'NLP',
   line: 'Reads a clinical note and works out which specialty it belongs to.',
-  art: 'A long clinical note as a grid of tokens. The start and end are kept and the middle is dropped.',
+  art: 'A long clinical note on a ribbon of paper. The start and end are in black and red, and the middle has faded to blank.',
+  figure: 'A long clinical note as a grid of tokens. The start and end are kept and the middle is dropped.',
   stack: ['Python', 'scikit-learn', 'PyTorch', 'Transformers'],
   facts: [
     { value: 'MTSamples', label: 'the dataset of clinical notes' },
