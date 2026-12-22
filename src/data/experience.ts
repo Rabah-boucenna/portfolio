@@ -31,4 +31,12 @@ export const jobs: Job[] = [
       'Worked alongside field and network engineers on large-scale telecom operations.',
     ],
   },
+  {
+    company: 'SecAI Students Club',
+    role: 'Security Manager',
+    from: 'ENSIA',
+    to: '',
+    place: 'Algiers',
+    points: ['Leads the club’s security activities and runs security workshops for students.'],
+  },
 ];
