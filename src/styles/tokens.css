@@ -1,0 +1,14 @@
+:root {
+  color-scheme: dark;
+  --bg: #0b0b0c;
+  --tile: #131315;
+  --ink: #ecebe6;
+  --dim: #95948e;
+  --line: #2c2c2f;
+  --mute: #3b3b3f;
+  --bar: #1c1c1f;
+  --hot: #ff4128;
+  --on-hot: #0b0b0c;
+  --scan: rgb(0 0 0 / 0.28);
+}
+}
