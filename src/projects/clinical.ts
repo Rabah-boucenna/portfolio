@@ -13,6 +13,12 @@ const project: Project = {
     { value: '2', label: 'models fine-tuned: BERT and Bio_ClinicalBERT' },
   ],
   sections: [
+    {
+      heading: 'Classical first',
+      body: [
+        'I started with no pretrained models: TF-IDF features over both words and characters, fed to a linear SVM. It clearly beat the baseline and set the bar for everything after it.',
+      ],
+    },
   ],
 };
 
