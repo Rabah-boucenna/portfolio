@@ -17,3 +17,8 @@
 .theme:hover { color: var(--ink); }
 .theme svg { width: 17px; height: 17px; }
 .clock { display: none; align-items: center; padding-right: 16px; color: var(--dim); font-variant-numeric: tabular-nums; }
+.bar .talk {
+  align-self: center; display: flex; align-items: center; height: 34px; padding: 0 12px;
+  background: var(--ink); color: var(--bg); text-decoration: none; white-space: nowrap;
+}
+.bar .talk:hover { background: var(--hot); color: var(--on-hot); }
