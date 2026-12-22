@@ -1,0 +1,15 @@
+---
+import { skills } from '../data/skills';
+import { projects } from '../projects';
+---
+<section class="section split" id="skills">
+  <h2>Skills</h2>
+  <div>
+    {skills.map((g) => (
+      <div class="skill">
+        <h3 class="ui">{g.name}</h3>
+        <ul>{g.items.map((s) => <li>{s}</li>)}</ul>
+      </div>
+    ))}
+  </div>
+</section>
