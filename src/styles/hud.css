@@ -1,2 +1,9 @@
 .hud { grid-area: hud; display: grid; gap: 18px; align-content: start; }
 @media (min-width: 900px) { .hud { justify-self: end; width: min(100%, 300px); } }
+.mats { display: grid; grid-template-columns: 1fr auto 1fr auto auto; align-items: center; gap: 8px; }
+.mat { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); }
+.mat i {
+  display: grid; place-items: center; height: 28px;
+  font-style: normal; font-size: 0.75rem; font-variant-numeric: tabular-nums;
+  box-shadow: 0 0 0 0.5px var(--line);
+}
