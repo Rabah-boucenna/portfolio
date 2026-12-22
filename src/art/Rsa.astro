@@ -12,4 +12,10 @@ const pts = runs.map(([m, s]) => [x(m), y(s)] as const);
   ))}
   <path d={`M${x(32)} 66V334`} class="ln dash" />
   <text x={x(32) - 8} y="84" class="t end">n/4</text>
+  <path d="M60 318H540" class="ln" />
+  <path d={`${linePath(pts)}V318H60Z`} class="fill" />
+  <path d={linePath(pts)} class="hot-ln thick" />
+  {pts.map(([a, b]) => <rect x={a - 4.5} y={b - 4.5} width="9" height="9" class="hot" />)}
+  {runs.map(([m]) => <text x={x(m)} y="348" class="t mid">{m}</text>)}
+  <text x="60" y="376" class="t">leaked bits</text>
 </svg>
