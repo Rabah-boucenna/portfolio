@@ -8,3 +8,8 @@
   box-shadow: 0 0 0 0.5px var(--line);
 }
 .mat-out { min-width: 46px; height: 28px; display: grid; place-items: center; background: var(--hot); color: var(--on-hot); font-variant-numeric: tabular-nums; }
+.kernels { display: flex; flex-wrap: wrap; gap: 6px; }
+.kernels button { min-height: 36px; padding: 0 10px; border: 1px solid var(--line); color: var(--dim); }
+.kernels button:hover { color: var(--ink); border-color: var(--mute); }
+.kernels button[aria-pressed='true'] { color: var(--ink); border-color: var(--hot); }
+@media (pointer: coarse) { .kernels button { min-height: 44px; } }
