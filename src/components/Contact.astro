@@ -8,5 +8,12 @@ import { profile } from '../data/profile';
       <p class="prose">I’m open to internships, research projects and a good CTF team.</p>
       <p style="margin-top: 14px"><a class="mail" href={`mailto:${profile.email}`}>{profile.email}</a></p>
     </div>
+    <div class="links ui">
+      <button class="btn" type="button" data-copy={profile.email}><span aria-live="polite">Copy email</span></button>
+      <a class="btn" href={profile.linkedin}>LinkedIn</a>
+      <a class="btn" href={profile.github}>GitHub</a>
+      <a class="btn" href={profile.instagram}>Instagram</a>
+      <a class="btn solid" href={profile.cv} download>Download CV</a>
+    </div>
   </div>
 </section>
