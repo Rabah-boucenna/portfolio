@@ -177,3 +177,11 @@ field.addEventListener('keydown', (e) => {
     cells.get(active)?.querySelector<HTMLAnchorElement>('.tile')?.click();
   }
 });
+
+field.addEventListener('pointermove', (e) => {
+  if (e.pointerType !== 'mouse') return;
+  const over = !drag?.moved && (e.target as Element).closest?.('.tile');
+  cursor.classList.toggle('on', Boolean(over));
+  cursor.style.transform = `translate(${e.clientX + 14}px, ${e.clientY + 16}px)`;
+});
+field.addEventListener('pointerleave', () => cursor.classList.remove('on'));
