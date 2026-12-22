@@ -3,3 +3,5 @@
 @media (min-width: 900px) { .case-head { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); align-items: end; } }
 .case h1 { font: 500 clamp(2.1rem, 5.6vw, 5.2rem)/1 var(--mono); font-stretch: 75%; letter-spacing: -0.065em; text-wrap: balance; }
 .case-line { margin-top: 14px; font-size: clamp(1.1rem, 1.6vw, 1.35rem); line-height: 1.4; max-width: 44ch; }
+.case .art-frame { aspect-ratio: auto; height: min(62svh, 66vw); }
+.case .art-frame { view-transition-name: art; }
