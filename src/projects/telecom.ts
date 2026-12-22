@@ -14,6 +14,12 @@ const project: Project = {
     { value: '0.81', label: 'silhouette score of the clusters' },
   ],
   sections: [
+    {
+      heading: 'Finding the groups',
+      body: [
+        'I compared four clustering algorithms on the same features: k-means, Gaussian mixtures, BIRCH and mini-batch k-means. BIRCH separated the complaints best and split them into six groups.',
+      ],
+    },
   ],
 };
 
