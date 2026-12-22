@@ -28,6 +28,13 @@ async function start(root: HTMLElement) {
   const ctx = canvas.getContext('2d')!;
   const { lum, mask } = await load(canvas.dataset.src!);
 
+  const cache = new Map<string, Float32Array>();
+  const mapFor = (k: Kernel) => {
+    let m = cache.get(k.id);
+    if (!m) cache.set(k.id, (m = normalise(convolve(lum, W, H, k), k.range)));
+    return m;
+  };
+
   }
 
   readTheme();
