@@ -7,6 +7,11 @@ const project: Project = {
   line: 'Connects homeowners with people who can fix, clean or install things.',
   art: 'Three phone screens: a request, a booking calendar and a chat.',
   stack: ['Flutter', 'Dart', 'Node.js'],
+  facts: [
+    { value: '2', label: 'sides: homeowners and providers' },
+    { value: '3', label: 'core flows: request, book, chat' },
+  ],
+  sections: [
   ],
 };
 
