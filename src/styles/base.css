@@ -15,3 +15,5 @@ body {
   font: 400 1.0625rem/1.55 var(--sans);
   -webkit-font-smoothing: antialiased;
 }
+a { color: inherit; text-decoration-color: var(--mute); text-underline-offset: 0.22em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-color: var(--hot); }
