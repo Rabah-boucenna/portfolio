@@ -1,0 +1,11 @@
+---
+// Runs before the first paint, so the page never flashes the wrong theme.
+---
+<script is:inline>
+  (() => {
+    const root = document.documentElement;
+    root.classList.add('js');
+    let saved = null;
+    try { saved = localStorage.getItem('theme'); } catch {}
+  })();
+</script>
