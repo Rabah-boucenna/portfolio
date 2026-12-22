@@ -10,4 +10,6 @@ const pts = runs.map(([m, s]) => [x(m), y(s)] as const);
   {Array.from({ length: 64 }, (_, i) => (
     <rect x={60 + i * 7.55} y="26" width="5" height="20" class:list={[i >= 44 ? 'hot' : 'dim']} />
   ))}
+  <path d={`M${x(32)} 66V334`} class="ln dash" />
+  <text x={x(32) - 8} y="84" class="t end">n/4</text>
 </svg>
