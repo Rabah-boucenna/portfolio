@@ -16,3 +16,9 @@
 .award h3 { margin: 16px 0 4px; }
 .award .text { margin-top: 12px; max-width: 46ch; }
 .award img { width: 100%; height: auto; }
+.job { display: grid; gap: 10px var(--gap); padding: 24px 0 36px; border-top: 1px solid var(--line); }
+@media (min-width: 700px) { .job { grid-template-columns: minmax(0, 3fr) minmax(0, 5fr); } }
+.job .title { font-size: clamp(1.5rem, 2.6vw, 2.3rem); }
+.job li { max-width: 60ch; }
+.job li + li { margin-top: 0.8em; }
+.job .when { margin-top: 10px; color: var(--dim); }
