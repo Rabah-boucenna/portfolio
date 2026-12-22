@@ -13,3 +13,7 @@
 .bar nav a:first-child { margin-left: calc(clamp(8px, 1vw, 14px) * -1); }
 .bar nav a:hover, .bar nav a[aria-current] { color: var(--ink); }
 .bar nav a[aria-current]::before { content: ''; width: 7px; height: 7px; margin-right: 7px; background: var(--hot); }
+.theme { display: grid; place-items: center; width: 44px; color: var(--dim); }
+.theme:hover { color: var(--ink); }
+.theme svg { width: 17px; height: 17px; }
+.clock { display: none; align-items: center; padding-right: 16px; color: var(--dim); font-variant-numeric: tabular-nums; }
