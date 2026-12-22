@@ -16,3 +16,19 @@ const identity: Kernel = {
   range: 'tone',
   note: 'Passes every pixel through untouched.',
 };
+
+const sobelX: Kernel = {
+  id: 'sobel-x',
+  label: 'Sobel X',
+  weights: [-1, 0, 1, -2, 0, 2, -1, 0, 1],
+  range: 'magnitude',
+  note: 'Fires on vertical edges.',
+};
+
+const sobelY: Kernel = {
+  id: 'sobel-y',
+  label: 'Sobel Y',
+  weights: [-1, -2, -1, 0, 0, 0, 1, 2, 1],
+  range: 'magnitude',
+  note: 'Fires on horizontal edges.',
+};
