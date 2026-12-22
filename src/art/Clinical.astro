@@ -1,0 +1,16 @@
+---
+// Head-and-tail truncation: keep the start and the end of a long note, drop the middle.
+const widths = [34, 52, 22, 64, 40, 28, 46, 70, 26, 38, 58, 30];
+const lines = Array.from({ length: 15 }, (_, r) => {
+  let x = 48;
+  const cells: { x: number; w: number }[] = [];
+  for (let i = r * 5; x < 520; i++) {
+    const w = Math.min(widths[i % widths.length], 552 - x);
+    cells.push({ x, w });
+    x += w + 6;
+  }
+  return { cells, kept: r < 4 || r > 10 };
+});
+---
+<svg viewBox="0 0 600 400" class="art">
+</svg>
