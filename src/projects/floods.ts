@@ -5,7 +5,7 @@ const project: Project = {
   title: 'Floods data pipeline',
   domain: 'Data engineering',
   line: 'Pulls several flood data sources into one dataset that is ready to analyse.',
-  art: 'Several differently shaped sources flowing into one regular table.',
+  art: 'A river running through stepped terrain. The ground at the water’s edge is red.',
   stack: ['Python', 'ETL', 'Data integration'],
   facts: [],
   sections: [
