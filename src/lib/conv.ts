@@ -32,3 +32,11 @@ const sobelY: Kernel = {
   range: 'magnitude',
   note: 'Fires on horizontal edges.',
 };
+
+const laplacian: Kernel = {
+  id: 'laplacian',
+  label: 'Laplacian',
+  weights: [-1, -1, -1, -1, 8, -1, -1, -1, -1],
+  range: 'magnitude',
+  note: 'Fires on edges in every direction.',
+};
