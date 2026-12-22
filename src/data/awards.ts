@@ -22,4 +22,15 @@ export const awards: Award[] = [
     height: 578,
     alt: 'Certificate of achievement for first place in Odyssea, presented to Rabah Boucenna.',
   },
+  {
+    place: '3rd',
+    event: 'ExAI Datathon',
+    team: 'Team Gold and Radium',
+    date: 'December 2026',
+    text: 'Four days of real industrial problems at the Algerian Petroleum Institute in Boumerdès, organized by the ENSIA Tech Community and sponsored by Sonatrach.',
+    image: 'exai',
+    width: 900,
+    height: 654,
+    alt: 'Rabah and his team on stage with their certificates and the third place trophy.',
+  },
 ];
