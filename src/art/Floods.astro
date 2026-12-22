@@ -10,4 +10,7 @@ const sources = [
   {sources.map((s) => Array.from({ length: s.n }, (_, k) => (
     <rect x={44 + k * (s.w + 4)} y={s.y + 14 - s.h / 2} width={s.w} height={s.h} class="ink" />
   )))}
+  {Array.from({ length: 10 }, (_, r) => Array.from({ length: 8 }, (_, c) => (
+    <rect x={384 + c * 22} y={126 + r * 15.5} width="18" height="11" class:list={[c === 0 ? 'hot' : 'ink']} />
+  )))}
 </svg>
