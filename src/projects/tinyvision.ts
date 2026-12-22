@@ -8,6 +8,12 @@ const project: Project = {
   art: 'A network graph shrinking as the compiler folds batch norms and fuses activations into the convolutions.',
   stack: ['C', 'Python', 'PyTorch', 'NumPy'],
   repo: 'https://github.com/Rabah-boucenna/tinyvision',
+  facts: [
+    { value: '7', label: 'graph optimization passes' },
+    { value: '16', label: 'operators in the C runtime' },
+    { value: '<1e-4', label: 'largest difference from PyTorch' },
+  ],
+  sections: [
   ],
 };
 
