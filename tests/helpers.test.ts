@@ -1,0 +1,11 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { linePath, scale } from '../src/lib/chart.ts';
+import { algiersTime } from '../src/lib/time.ts';
+
+test('scale maps both ends and flips', () => {
+  const y = scale(80, 120, 400, 0);
+  assert.equal(y(80), 400);
+  assert.equal(y(120), 0);
+  assert.equal(linePath([[0, 1.234], [2, 3]]), 'M0 1.2L2 3');
+});
