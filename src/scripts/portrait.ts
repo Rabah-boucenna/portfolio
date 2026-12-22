@@ -74,6 +74,9 @@ async function start(root: HTMLElement) {
       ctx.fillStyle = hot;
       ctx.fillRect(0, sweep * s, canvas.width, Math.max(1, s * 0.35));
     }
+    ctx.strokeStyle = hot;
+    ctx.lineWidth = Math.max(1.5, s * 0.3);
+    ctx.strokeRect((spot.x - 1) * s, (spot.y - 1) * s, 3 * s, 3 * s);
   }
 
   readTheme();
