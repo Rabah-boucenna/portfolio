@@ -27,6 +27,12 @@ const project: Project = {
         'Adding a COVID-19 intervention term fixed that. The ARIMAX version lowered the AIC from 291.0 to 279.2, and its residuals look normal.',
       ],
     },
+    {
+      heading: 'The forecast',
+      body: [
+        'I held back the last ten months. Both models kept all ten inside their 95% interval. ARIMA had the lower average error, at 0.34%, and ARIMAX the lower squared error, so I used ARIMAX for the final forecast.',
+      ],
+    },
   ],
 };
 
