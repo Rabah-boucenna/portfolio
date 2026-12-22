@@ -22,7 +22,7 @@
   --bar: #cbcbc5;
   --hot: #c2200a;
   --on-hot: #f6f6f2;
-  --scan: rgb(255 255 255 / 0.22);
+  --scan: rgb(0 0 0 / 0.055);
 }
 :root {
   --display: 'Doto', 'Martian Mono', ui-monospace, monospace;
