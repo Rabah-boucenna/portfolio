@@ -39,3 +39,4 @@
   opacity: 0; pointer-events: none; transition: opacity 0.15s;
 }
 .cursor.on { opacity: 1; }
+@media (max-height: 480px) { .js[data-view='field'] .work-head p { display: none; } }
