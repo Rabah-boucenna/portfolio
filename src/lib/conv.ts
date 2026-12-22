@@ -67,3 +67,9 @@ export function patchAt(src: ArrayLike<number>, w: number, h: number, x: number,
   for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) out.push(sample(src, w, h, x + i, y + j));
   return out;
 }
+
+export function dot(patch: readonly number[], weights: readonly number[]): number {
+  let sum = 0;
+  for (let i = 0; i < 9; i++) sum += patch[i] * weights[i];
+  return sum;
+}
