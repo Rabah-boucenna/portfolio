@@ -3,3 +3,8 @@
 .work-list { display: grid; gap: clamp(28px, 4vw, 64px) var(--gap); padding: 24px var(--gutter) var(--section); }
 @media (min-width: 700px) { .work-list { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 1500px) { .work-list { grid-template-columns: repeat(3, 1fr); } }
+.switch { display: none; }
+.js .switch { display: flex; }
+.switch button { min-height: 44px; padding: 0 14px; border: 1px solid var(--mute); color: var(--dim); }
+.switch button + button { border-left: 0; }
+.switch button[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
