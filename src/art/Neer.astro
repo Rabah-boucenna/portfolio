@@ -5,6 +5,11 @@ const v = data.values;
 const x = scale(0, v.length - 1, 40, 520);
 const y = scale(86, 124, 350, 40);
 const line = v.map((d, i) => [x(i), y(d)] as const);
+// 95% interval of the ten-month ARIMAX test forecast.
+const lo = [108.69, 106.66, 104.91, 103.41, 102.1, 100.93, 99.89, 98.93, 98.05, 97.23];
+const hi = [112.51, 113.76, 115.06, 116.31, 117.47, 118.55, 119.55, 120.48, 121.35, 122.16];
+const s = v.length - 10;
+const fan = `${linePath(hi.map((d, i) => [x(s + i), y(d)] as const))}${lo.map((d, i) => [x(s + i), y(d)]).reverse().map(([a, b]) => `L${px(a)} ${px(b)}`).join('')}Z`;
 ---
 <svg viewBox="0 0 600 400" class="art">
 </svg>
