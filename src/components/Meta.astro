@@ -30,3 +30,4 @@ const person = {
 <meta property="og:url" content={url} />
 <meta property="og:image" content={new URL(image, Astro.site)} />
 <meta name="twitter:card" content="summary_large_image" />
+<script is:inline type="application/ld+json" set:html={JSON.stringify(person)} />
