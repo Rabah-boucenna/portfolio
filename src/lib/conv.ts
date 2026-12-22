@@ -48,3 +48,9 @@ const emboss: Kernel = {
   range: 'signed',
   note: 'Lights the image from one corner.',
 };
+
+export const KERNELS: readonly Kernel[] = [identity, sobelX, sobelY, laplacian, emboss];
+
+export function kernelById(id: string): Kernel {
+  return KERNELS.find((k) => k.id === id) ?? identity;
+}
