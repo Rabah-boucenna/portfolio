@@ -79,6 +79,21 @@ async function start(root: HTMLElement) {
     ctx.strokeRect((spot.x - 1) * s, (spot.y - 1) * s, 3 * s, 3 * s);
   }
 
+  const panel = document.querySelector<HTMLElement>('[data-hud]');
+  const cells = (name: string) => [...(panel?.querySelectorAll<HTMLElement>(`[data-${name}] i`) ?? [])];
+  const input = cells('input');
+  const weights = cells('weights');
+  const output = panel?.querySelector<HTMLElement>('[data-output]');
+  const note = panel?.querySelector<HTMLElement>('[data-note]');
+  const buttons = [...(panel?.querySelectorAll<HTMLButtonElement>('[data-kernel]') ?? [])];
+
+  function readout() {
+    const patch = patchAt(lum, W, H, spot.x, spot.y);
+    patch.forEach((v, i) => { if (input[i]) input[i].textContent = String(Math.round(v)); });
+    kernel.weights.forEach((v, i) => { if (weights[i]) weights[i].textContent = String(v); });
+    if (output) output.textContent = String(Math.round(dot(patch, kernel.weights)));
+  }
+
   readTheme();
   new ResizeObserver(resize).observe(canvas);
   resize();
