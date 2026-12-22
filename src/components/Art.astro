@@ -1,0 +1,22 @@
+---
+import TinyVision from '../art/TinyVision.astro';
+import Rsa from '../art/Rsa.astro';
+import Neer from '../art/Neer.astro';
+import Telecom from '../art/Telecom.astro';
+import Clinical from '../art/Clinical.astro';
+import Floods from '../art/Floods.astro';
+import Ads from '../art/Ads.astro';
+import Ra7a from '../art/Ra7a.astro';
+import FootballIq from '../art/FootballIq.astro';
+import Room from '../art/Room.astro';
+import type { Project } from '../projects';
+
+interface Props { project: Project; named?: boolean }
+const { project, named = false } = Astro.props;
+const pieces: Record<string, typeof TinyVision> = {
+  tinyvision: TinyVision, 'rsa-partial-key-exposure': Rsa, 'algerian-dinar-forecasting': Neer,
+  'algerie-telecom-complaints': Telecom, 'clinical-notes': Clinical, 'floods-data-pipeline': Floods,
+  'ads-algeria': Ads, ra7a: Ra7a, 'football-iq': FootballIq, 'the-room': Room,
+};
+const Piece = pieces[project.slug];
+---
