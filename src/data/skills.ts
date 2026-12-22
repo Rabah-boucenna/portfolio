@@ -6,4 +6,5 @@ export const skills: SkillGroup[] = [
   { name: 'Systems', items: ['Model compilation', 'Graph optimization', 'C inference runtimes', 'Memory planning', 'ROS 2'] },
   { name: 'Security', items: ['Applied cryptography', 'Cryptanalysis', 'Web security', 'OSINT', 'CTF challenge design', 'Reverse engineering'] },
   { name: 'Web and mobile', items: ['React', 'Node.js', 'Flutter', 'HTML', 'CSS'] },
+  { name: 'Data and tools', items: ['ETL', 'NumPy', 'Jupyter', 'Git', 'Linux', 'Agile'] },
 ];
