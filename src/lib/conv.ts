@@ -8,3 +8,11 @@ export interface Kernel {
   range: 'tone' | 'magnitude' | 'signed';
   note: string;
 }
+
+const identity: Kernel = {
+  id: 'identity',
+  label: 'Identity',
+  weights: [0, 0, 0, 0, 1, 0, 0, 0, 0],
+  range: 'tone',
+  note: 'Passes every pixel through untouched.',
+};
