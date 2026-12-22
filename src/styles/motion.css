@@ -1,0 +1,38 @@
+/* Pictures build up from dots, the same way the portrait is drawn. */
+@property --dot { syntax: '<length>'; inherits: false; initial-value: 0px; }
+.dots {
+  --dot: 0px;
+  mask: repeating-linear-gradient(90deg, #000 0 var(--dot), transparent 0 14px), repeating-linear-gradient(#000 0 var(--dot), transparent 0 14px);
+  mask-composite: intersect;
+}
+.dots.in { --dot: 14px; transition: --dot 1.1s cubic-bezier(0.3, 0, 0.2, 1); }
+
+.rise { opacity: 0; translate: 0 28px; }
+.rise.in { opacity: 1; translate: none; transition: opacity 0.7s, translate 0.9s cubic-bezier(0.2, 0.8, 0.2, 1); }
+
+.ticker { overflow: clip; padding-top: var(--section); }
+.ticker p { display: flex; gap: 0.5em; width: max-content; font: 900 clamp(3.4rem, 11vw, 11rem)/0.95 var(--display); text-transform: uppercase; white-space: nowrap; }
+.ticker p + p { color: var(--mute); }
+.ticker span:nth-child(even) { color: var(--hot); }
+.ticker p + p span:nth-child(even) { color: inherit; }
+
+.calendar.play rect { animation: lit 0.5s both; animation-delay: calc(var(--w) * 16ms); }
+@keyframes lit { from { opacity: 0; } 40% { opacity: 1; fill: var(--hot); } }
+
+/* Tied to scrolling and run by the browser itself, so they cost no script. Without support, nothing moves. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .ticker { view-timeline: --ticker; }
+    /* Longhand on purpose: the CSS minifier folds the timeline into the shorthand, and browsers reject that. */
+    .ticker p, .award .place, .featured .art-frame img, .case > .art-frame img { animation-timing-function: linear; animation-fill-mode: both; animation-timeline: view(); }
+    .ticker p { animation-name: slide; animation-timeline: --ticker; }
+    .ticker p + p { animation-name: slide-back; }
+    .award .place { animation-name: drift; }
+    .featured .art-frame img, .case > .art-frame img { animation-name: pan; }
+  }
+}
+@keyframes slide { from { transform: translateX(4vw); } to { transform: translateX(-80vw); } }
+@keyframes slide-back { from { transform: translateX(-90vw); } to { transform: translateX(-6vw); } }
+@keyframes drift { from { transform: translateY(12px); } to { transform: translateY(-12px); } }
+@keyframes pan { from { object-position: 50% 30%; transform: scale(1.12) translateY(-3%); } to { transform: scale(1.12) translateY(3%); } }
+@media print { .dots { mask: none; } .rise { opacity: 1; translate: none; } }

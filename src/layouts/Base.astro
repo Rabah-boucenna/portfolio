@@ -6,6 +6,7 @@ import '../styles/art.css';
 import '../styles/tile.css';
 import '../styles/bar.css';
 import '../styles/spot.css';
+import '../styles/motion.css';
 import Bar from '../components/Bar.astro';
 import Meta from '../components/Meta.astro';
 import ThemeScript from '../components/ThemeScript.astro';
@@ -25,5 +26,8 @@ interface Props { title: string; description: string; image?: string; noindex?: 
     <a class="skip ui" href="#main">Skip to content</a>
     <main id="main"><slot /></main>
     <Bar />
+    <script>
+      import '../scripts/motion';
+    </script>
   </body>
 </html>
