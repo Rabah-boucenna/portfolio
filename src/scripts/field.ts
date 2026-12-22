@@ -155,3 +155,9 @@ field.addEventListener('click', (e) => {
   if (blockClick) { e.preventDefault(); e.stopPropagation(); blockClick = false; }
 }, true);
 field.addEventListener('dragstart', (e) => e.preventDefault());
+
+field.addEventListener('click', (e) => {
+  const tile = (e.target as Element).closest('.tile');
+  tile?.querySelector<HTMLElement>('.art-frame')?.style.setProperty('view-transition-name', 'art');
+  remember();
+});
