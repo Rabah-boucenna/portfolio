@@ -14,6 +14,10 @@ import { profile } from '../../data/profile';
       <h1 class="title">Work</h1>
       <p class="ui">{projects.length} projects. Drag, scroll or use the arrow keys.</p>
     </div>
+    <div class="switch ui" role="group" aria-label="Choose a view">
+      <button type="button" data-set-view="field" aria-pressed="true">Field</button>
+      <button type="button" data-set-view="list" aria-pressed="false">List</button>
+    </div>
   </div>
   <ul class="work-list" data-list>{projects.map((p) => <li><ProjectTile project={p} /></li>)}</ul>
 </Base>
