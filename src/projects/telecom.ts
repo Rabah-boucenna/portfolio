@@ -26,6 +26,12 @@ const project: Project = {
         'A random forest reads a complaint and picks the next step, such as sending a technician, checking a bill or confirming an appointment. It gets 81.5% of the test set right.',
       ],
     },
+    {
+      heading: 'Putting it to work',
+      body: [
+        'The model sits behind a small Flask API with a web form. Complaints written in Arabic or Darija are translated to French first, and every answer comes with a confidence score.',
+      ],
+    },
   ],
 };
 
