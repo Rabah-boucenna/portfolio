@@ -11,4 +11,6 @@ const cols = ['Low', 'Medium', 'High', 'Critical'];
 const side = (n: number) => Math.sqrt(n / 15921) * 58;
 ---
 <svg viewBox="0 0 600 400" class="art">
+  {cols.map((c, i) => <text x={212 + i * 104} y="32" class="t mid">{c}</text>)}
+  {rows.map(([name], r) => <text x="32" y={86 + r * 68} class="t">{name}</text>)}
 </svg>
