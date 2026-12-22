@@ -11,3 +11,9 @@
   background: repeating-linear-gradient(0deg, var(--scan) 0 1px, transparent 1px 3px);
   pointer-events: none;
 }
+.art .ink { fill: var(--ink); }
+.art .dim { fill: var(--mute); }
+.art .hot { fill: var(--hot); }
+.art .fill { fill: color-mix(in srgb, var(--hot) 22%, transparent); }
+.art .box { fill: var(--bg); stroke: var(--mute); }
+.art .hot-box { fill: var(--hot); stroke: var(--hot); }
