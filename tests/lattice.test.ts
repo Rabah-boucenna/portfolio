@@ -26,3 +26,10 @@ test('visible cells cover the whole viewport', () => {
     assert.ok((v.r1 + 0.5) * l.cellH >= y + l.viewH / 2);
   }
 });
+
+test('nearest cell and tile sizes', () => {
+  const l = { cellW: 300, cellH: 240, viewW: 900, viewH: 700 };
+  assert.deepEqual(nearest(l, 310, -250), { col: 1, row: -1 });
+  assert.ok(cellSize(375, 760).cellW < 375);
+  assert.ok(cellSize(1920, 1000).cellW * 2 < 1920);
+});
