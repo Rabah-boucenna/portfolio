@@ -5,3 +5,5 @@ export interface Lattice {
   viewW: number;
   viewH: number;
 }
+
+export const mod = (a: number, n: number): number => ((a % n) + n) % n;
