@@ -12,3 +12,10 @@ test('sobel x sees a horizontal ramp and sobel y does not', () => {
   assert.equal(convolve(ramp, 3, 3, kernelById('sobel-x'))[4], 80);
   assert.equal(convolve(ramp, 3, 3, kernelById('sobel-y'))[4], 0);
 });
+
+test('edge kernels are silent on a flat image', () => {
+  const flat = new Float32Array(25).fill(77);
+  for (const id of ['sobel-x', 'sobel-y', 'laplacian', 'emboss']) {
+    assert.ok(convolve(flat, 5, 5, kernelById(id)).every((v) => v === 0), id);
+  }
+});
