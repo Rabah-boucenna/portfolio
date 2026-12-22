@@ -5,6 +5,7 @@ import { featured, projects } from '../projects';
 <section class="section" id="work">
   <div class="head-row">
     <h2>Selected work</h2>
+    <a class="btn ui" href="/work/" data-astro-prefetch>All {projects.length} projects</a>
   </div>
   <div class="featured">{featured.map((p) => <ProjectTile project={p} />)}</div>
 </section>
