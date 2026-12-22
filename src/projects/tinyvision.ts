@@ -5,7 +5,8 @@ const project: Project = {
   title: 'TinyVision',
   domain: 'Compilers',
   line: 'A CNN compiler and inference runtime, written from scratch in C and Python.',
-  art: 'A network graph shrinking as the compiler folds batch norms and fuses activations into the convolutions.',
+  art: 'Plates of small cubes, one for each 3×3 filter run over my portrait, shrinking to ten outputs. Two plates are lit red.',
+  figure: 'The network’s graph before and after the compiler: batch norms are folded and activations fused into the convolutions.',
   stack: ['C', 'Python', 'PyTorch', 'NumPy'],
   repo: 'https://github.com/Rabah-boucenna/tinyvision',
   facts: [
