@@ -10,4 +10,6 @@ export interface Project {
   /** Describes the artwork for screen readers. */
   art: string;
   stack: string[];
+  repo?: string;
+  live?: string;
 }
