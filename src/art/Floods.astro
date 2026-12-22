@@ -4,4 +4,10 @@ const sources = [
 ];
 ---
 <svg viewBox="0 0 600 400" class="art">
+  {sources.map((s, i) => Array.from({ length: 5 }, (_, k) => (
+    <path d={`M196 ${s.y + k * 7}C290 ${s.y + k * 7} 280 ${130 + (i * 5 + k) * 7.4} 372 ${130 + (i * 5 + k) * 7.4}`} class:list={[i === 2 ? 'hot-ln' : 'ln']} />
+  )))}
+  {sources.map((s) => Array.from({ length: s.n }, (_, k) => (
+    <rect x={44 + k * (s.w + 4)} y={s.y + 14 - s.h / 2} width={s.w} height={s.h} class="ink" />
+  )))}
 </svg>
