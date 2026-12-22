@@ -1,0 +1,14 @@
+import type { Project } from './types';
+
+const project: Project = {
+  slug: 'the-room',
+  title: 'The room',
+  domain: '3D web',
+  line: 'My previous portfolio: a gamer’s bedroom you scroll through in 3D.',
+  art: 'A small 3D bedroom with a desk, a bed and shelves, lit in red and violet.',
+  stack: ['JavaScript', 'Three.js', 'CSS'],
+  live: 'https://rabah-boucenna-portfolio.vercel.app/',
+  ],
+};
+
+export default project;
