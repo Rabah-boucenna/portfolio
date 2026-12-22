@@ -27,3 +27,9 @@
 .skill ul { display: flex; flex-wrap: wrap; gap: 2px 1.1em; font-size: 1.125rem; }
 .skill .seen { color: var(--dim); }
 .skill .seen a { display: inline-block; padding: 2px 0; }
+.edu { display: grid; gap: 40px; }
+.facts { display: grid; gap: 24px var(--gap); }
+@media (min-width: 560px) { .facts { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); } }
+.fact b { display: block; font: 900 clamp(2.4rem, 5vw, 4.2rem)/0.95 var(--display); overflow-wrap: anywhere; }
+.fact span { display: block; margin-top: 8px; color: var(--dim); max-width: 26ch; }
+.edu dt { color: var(--dim); margin-bottom: 6px; }
