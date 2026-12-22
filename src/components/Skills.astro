@@ -1,6 +1,10 @@
 ---
 import { skills } from '../data/skills';
 import { projects } from '../projects';
+const seenIn = (items: string[]) => projects.filter((p) => p.stack.some((s) => items.includes(s))).slice(0, 3);
+const extra: Record<string, string[]> = { Systems: ['tinyvision'], Security: ['rsa-partial-key-exposure'] };
+const linksFor = (g: (typeof skills)[number]) =>
+  extra[g.name] ? projects.filter((p) => extra[g.name].includes(p.slug)) : seenIn(g.items);
 ---
 <section class="section split" id="skills">
   <h2>Skills</h2>
