@@ -1,0 +1,6 @@
+---
+const booked = new Set([1, 4, 6, 11, 12]);
+const boards = Array.from({ length: 15 }, (_, i) => ({ x: 44 + (i % 5) * 104, y: 48 + Math.floor(i / 5) * 112, on: booked.has(i) }));
+---
+<svg viewBox="0 0 600 400" class="art">
+</svg>
