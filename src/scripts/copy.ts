@@ -8,6 +8,9 @@ button?.addEventListener('click', async () => {
     await navigator.clipboard.writeText(button.dataset.copy ?? '');
     label.textContent = 'Email copied';
   } catch {
+    label.textContent = 'Press Ctrl+C';
+    const mail = document.querySelector('.mail');
+    if (mail) getSelection()?.selectAllChildren(mail);
   }
   setTimeout(() => { label.textContent = before; }, 2200);
 });
