@@ -14,6 +14,13 @@ const project: Project = {
     { value: '11 s', label: 'to factor that modulus' },
   ],
   sections: [
+    {
+      heading: 'The attack',
+      body: [
+        'RSA keys can leak in pieces, through memory dumps, cold boot attacks or timing. Boneh, Durfee and Frankel showed that when the public exponent is small, a quarter of the private key is enough to recover all of it.',
+        'I implemented the attack in pure Python, for leaks at either end of the key. It lifts the leaked bits into the low half of a prime, then finds the missing half as a small root of a polynomial using Coppersmith’s method.',
+      ],
+    },
   ],
 };
 
