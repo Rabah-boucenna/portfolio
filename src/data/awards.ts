@@ -33,4 +33,14 @@ export const awards: Award[] = [
     height: 654,
     alt: 'Rabah and his team on stage with their certificates and the third place trophy.',
   },
+  {
+    place: '3rd',
+    event: 'ETCODE3',
+    date: '2025',
+    text: 'Third place as a team in the coding competition’s 2025 edition.',
+    image: 'etcode',
+    width: 856,
+    height: 848,
+    alt: 'Rabah and two teammates wearing medals and holding a large third place cheque.',
+  },
 ];
