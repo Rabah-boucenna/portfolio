@@ -7,3 +7,4 @@
 .case .art-frame { view-transition-name: art; }
 .case-links { display: flex; flex-wrap: wrap; gap: 8px; }
 @media (min-width: 900px) { .case-links { justify-content: flex-end; } }
+.case .facts { margin-top: clamp(40px, 6vw, 88px); padding-top: 24px; border-top: 1px solid var(--line); }
