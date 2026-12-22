@@ -65,8 +65,11 @@ let running = false;
 function move() {
   if (running) return;
   running = true;
-  const step = () => {
-    const k = still.matches ? 1 : 0.14;
+  let last = performance.now();
+  const step = (t: number) => {
+    // Based on elapsed time, so it feels the same at 30, 60 or 120 frames a second.
+    const k = still.matches ? 1 : 1 - Math.exp(-Math.max(0, t - last) / 110);
+    last = Math.max(last, t);
     cam.x += (goal.x - cam.x) * k;
     cam.y += (goal.y - cam.y) * k;
     if (Math.abs(goal.x - cam.x) + Math.abs(goal.y - cam.y) < 0.3) {
