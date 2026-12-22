@@ -5,7 +5,7 @@ export interface Job {
   to: string;
   place?: string;
   points: string[];
-  photos?: { src: string; alt: string }[];
+  photos?: { src: string; alt: string; square?: boolean }[];
 }
 
 export const jobs: Job[] = [
@@ -47,6 +47,7 @@ export const jobs: Job[] = [
     to: '',
     points: ['Wrote security challenges for the event and mentored the participants.'],
     photos: [
+      { src: 'hack-train-wanted', square: true, alt: 'Rabah in pixel sunglasses and a Hack & Train shirt, holding a frame that reads: Wanted, dead or alive, notoriously good looking hacker.' },
       { src: 'hack-train-mentors', alt: 'Rabah, second from left, holding a Hack & Train certificate next to four others.' },
       { src: 'hack-train-group', alt: 'The Hack & Train group on stage with their certificates.' },
     ],
