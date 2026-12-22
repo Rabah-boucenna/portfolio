@@ -25,3 +25,11 @@ test('reads past the border repeat the edge pixel', () => {
   assert.equal(sample(ramp, 3, 3, 9, 9), 20);
   assert.equal(patchAt(ramp, 3, 3, 0, 0).length, 9);
 });
+
+test('normalised output stays between 0 and 1', () => {
+  const noisy = Float32Array.from({ length: 64 }, (_, i) => (i * 97) % 256);
+  for (const k of KERNELS) {
+    const out = normalise(convolve(noisy, 8, 8, k), k.range);
+    assert.ok(out.every((v) => v >= 0 && v <= 1), k.id);
+  }
+});
