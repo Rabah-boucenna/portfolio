@@ -1,0 +1,14 @@
+---
+// Counts from the project notebook.
+const rows: [string, number[]][] = [
+  ['Call centre', [15797, 15921, 5995, 1936]],
+  ['Website', [7956, 8067, 3050, 1012]],
+  ['Agency', [6020, 6131, 2326, 729]],
+  ['Mobile app', [6040, 6016, 2255, 714]],
+  ['Email', [4026, 4001, 1505, 503]],
+];
+const cols = ['Low', 'Medium', 'High', 'Critical'];
+const side = (n: number) => Math.sqrt(n / 15921) * 58;
+---
+<svg viewBox="0 0 600 400" class="art">
+</svg>
