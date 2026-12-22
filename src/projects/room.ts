@@ -13,6 +13,12 @@ const project: Project = {
     { value: 'Day / night', label: 'lighting for the whole scene' },
   ],
   sections: [
+    {
+      heading: 'A room instead of a page',
+      body: [
+        'The room opens from a closed box as you scroll, and the camera moves around it while the text goes by. The scene refits itself every frame into whatever space the text leaves free, so the two never overlap.',
+      ],
+    },
   ],
 };
 
