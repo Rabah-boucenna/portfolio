@@ -7,5 +7,6 @@
     root.classList.add('js');
     let saved = null;
     try { saved = localStorage.getItem('theme'); } catch {}
+    root.dataset.theme = saved || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
   })();
 </script>
