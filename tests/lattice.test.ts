@@ -15,3 +15,14 @@ test('no project sits next to itself', () => {
     }
   }
 });
+
+test('visible cells cover the whole viewport', () => {
+  const l = { cellW: 300, cellH: 240, viewW: 1440, viewH: 860 };
+  for (const [x, y] of [[0, 0], [149, -121], [-9999, 12345]]) {
+    const v = visible(l, x, y);
+    assert.ok((v.c0 - 0.5) * l.cellW <= x - l.viewW / 2);
+    assert.ok((v.c1 + 0.5) * l.cellW >= x + l.viewW / 2);
+    assert.ok((v.r0 - 0.5) * l.cellH <= y - l.viewH / 2);
+    assert.ok((v.r1 + 0.5) * l.cellH >= y + l.viewH / 2);
+  }
+});
