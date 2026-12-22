@@ -1,0 +1,10 @@
+---
+import data from '../data/neer.json';
+import { linePath, px, scale } from '../lib/chart';
+const v = data.values;
+const x = scale(0, v.length - 1, 40, 520);
+const y = scale(86, 124, 350, 40);
+const line = v.map((d, i) => [x(i), y(d)] as const);
+---
+<svg viewBox="0 0 600 400" class="art">
+</svg>
