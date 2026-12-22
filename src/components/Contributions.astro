@@ -1,0 +1,13 @@
+---
+import data from '../data/contributions.json';
+import { profile } from '../data/profile';
+const days = [...data.levels].map(Number);
+const lead = new Date(`${data.from}T00:00:00Z`).getUTCDay();
+const weeks = Math.ceil((days.length + lead) / 7);
+const date = new Date(`${data.to}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+<section class="section split" id="github">
+  <h2>On GitHub</h2>
+  <div>
+  </div>
+</section>
