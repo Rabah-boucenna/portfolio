@@ -10,4 +10,9 @@ export const education = {
     'Machine learning', 'Deep learning', 'Natural language processing', 'Data mining', 'Time series',
     'Security', 'Mobile robotics', 'Wireless communications', 'Blockchain', 'Human computer interaction',
   ],
+  languages: [
+    { name: 'Arabic', level: 'native' },
+    { name: 'French', level: 'fluent' },
+    { name: 'English', level: 'fluent' },
+  ],
 };
