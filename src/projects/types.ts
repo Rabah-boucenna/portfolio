@@ -12,4 +12,6 @@ export interface Project {
   stack: string[];
   repo?: string;
   live?: string;
+  facts: Fact[];
+  sections: Section[];
 }
