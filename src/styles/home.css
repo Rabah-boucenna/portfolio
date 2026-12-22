@@ -1,0 +1,4 @@
+.about-photo { max-width: 340px; }
+.about-photo img { width: 100%; height: auto; filter: grayscale(1) contrast(1.08); transition: filter 0.4s; }
+.about-photo:hover img { filter: none; }
+.about-text { font-size: clamp(1.2rem, 1.9vw, 1.6rem); line-height: 1.42; }
