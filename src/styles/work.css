@@ -26,3 +26,8 @@
   padding: calc(var(--cw) * 0.055);
   contain: layout style;
 }
+.cell .tile { opacity: 0.3; transition: opacity 0.3s, scale 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.cell .tile:hover, .cell.is-active .tile { opacity: 1; }
+.is-dragging .tile { scale: 0.96; }
+.cell .tile-line { display: none; }
+.field:has(.tile:hover) .is-active .tile:not(:hover) { opacity: 0.55; }
