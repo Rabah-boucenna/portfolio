@@ -1,0 +1,9 @@
+---
+import Art from './Art.astro';
+import { numberOf, type Project } from '../projects';
+interface Props { project: Project }
+const { project } = Astro.props;
+---
+<a class="tile" href={`/work/${project.slug}/`} data-title={project.title} data-astro-prefetch>
+  <Art project={project} />
+</a>
