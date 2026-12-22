@@ -19,6 +19,12 @@ const project: Project = {
         'I started with no pretrained models: TF-IDF features over both words and characters, fed to a linear SVM. It clearly beat the baseline and set the bar for everything after it.',
       ],
     },
+    {
+      heading: 'Then transformers',
+      body: [
+        'I then fine-tuned BERT and Bio_ClinicalBERT. Notes are often longer than the model can read, so I kept the start and the end and dropped the middle. A class-weighted loss stops the common specialties from drowning out the rare ones, and mixed precision keeps training affordable.',
+      ],
+    },
   ],
 };
 
