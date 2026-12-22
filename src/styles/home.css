@@ -2,3 +2,10 @@
 .about-photo img { width: 100%; height: auto; filter: grayscale(1) contrast(1.08); transition: filter 0.4s; }
 .about-photo:hover img { filter: none; }
 .about-text { font-size: clamp(1.2rem, 1.9vw, 1.6rem); line-height: 1.42; }
+.featured { display: grid; gap: clamp(28px, 3.5vw, 56px) var(--gap); margin-top: clamp(28px, 4vw, 56px); }
+@media (min-width: 900px) {
+  .featured { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: end; }
+  .featured > :nth-child(4n + 1), .featured > :nth-child(4n + 4) { grid-column: span 7; }
+  .featured > :nth-child(4n + 2), .featured > :nth-child(4n + 3) { grid-column: span 5; }
+}
+.head-row { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px; }
