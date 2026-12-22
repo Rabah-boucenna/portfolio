@@ -97,3 +97,12 @@ function measure() {
   active = '';
   render();
 }
+
+field.addEventListener('wheel', (e) => {
+  if (e.ctrlKey) return;
+  e.preventDefault();
+  const unit = e.deltaMode === 1 ? 32 : 1;
+  goal.x += (e.shiftKey && !e.deltaX ? e.deltaY : e.deltaX) * unit;
+  goal.y += (e.shiftKey && !e.deltaX ? 0 : e.deltaY) * unit;
+  move();
+}, { passive: false });
