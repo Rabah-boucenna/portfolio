@@ -48,7 +48,7 @@ async function start(root: HTMLElement) {
   let kernel = KERNELS[0];
   let previous: Kernel | null = null;
   let sweep = 0;
-  let spot = { x: 62, y: 47 };
+  let spot = { x: 50, y: 101 };
   /** On light paper, dark pixels need the big dots. */
   const tone = (k: Kernel, v: number) => (light && k.range !== 'magnitude' ? 1 - v : v);
 
