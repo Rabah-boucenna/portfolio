@@ -15,15 +15,21 @@
 .award .place { font: 900 clamp(4.5rem, 10vw, 9rem)/0.8 var(--display); }
 .award h3 { margin: 16px 0 4px; }
 .award .text { margin-top: 12px; max-width: 46ch; }
+.award-pics { display: grid; gap: 12px; }
 .award img { width: 100%; height: auto; }
 .job { display: grid; gap: 10px var(--gap); padding: 24px 0 36px; border-top: 1px solid var(--line); }
 @media (min-width: 700px) { .job { grid-template-columns: minmax(0, 3fr) minmax(0, 5fr); } }
 .job .title { font-size: clamp(1.5rem, 2.6vw, 2.3rem); }
 .job li { max-width: 60ch; }
 .job li + li { margin-top: 0.8em; }
-.job-photos { display: grid; gap: 12px; margin-top: 22px; }
-@media (min-width: 1100px) { .job-photos { grid-template-columns: 1fr 1fr; } }
+.job-photos { display: grid; gap: 12px; margin-top: 14px; }
 .job-photos img { width: 100%; height: auto; }
+@media (min-width: 600px) {
+  .job-photos { grid-template-columns: 1fr 1fr; }
+  .job-photos .square { grid-row: span 2; }
+  .job-photos img:not(.square) { height: 100%; object-fit: cover; }
+}
+@media (min-width: 700px) { .job-photos { grid-column: 1 / -1; } }
 .job .when { margin-top: 10px; color: var(--dim); }
 .skill { display: grid; gap: 6px var(--gap); padding: 18px 0; border-top: 1px solid var(--line); }
 @media (min-width: 700px) { .skill { grid-template-columns: minmax(0, 2fr) minmax(0, 4fr) minmax(0, 2fr); align-items: baseline; } }
@@ -37,6 +43,8 @@
 .fact span { display: block; margin-top: 8px; color: var(--dim); max-width: 26ch; }
 .edu dt { color: var(--dim); margin-bottom: 6px; }
 .calendar { width: 100%; height: auto; }
+.calendar text { font: 400 9px var(--mono); font-stretch: 75%; fill: var(--dim); }
+@media (max-width: 699px) { .calendar .months { display: none; } }
 .calendar rect { fill: var(--line); }
 .calendar .l1 { fill: color-mix(in srgb, var(--ink) 38%, var(--bg)); }
 .calendar .l2 { fill: color-mix(in srgb, var(--ink) 60%, var(--bg)); }
