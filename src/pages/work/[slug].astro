@@ -25,5 +25,6 @@ const next = nextOf(project);
         <a class="btn" href="/work/">All work</a>
       </div>
     </header>
+    <div class="facts">{project.facts.map((f) => <p class="fact"><b>{f.value}</b><span>{f.label}</span></p>)}</div>
   </article>
 </Base>
