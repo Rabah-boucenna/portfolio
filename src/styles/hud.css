@@ -1,0 +1,2 @@
+.hud { grid-area: hud; display: grid; gap: 18px; align-content: start; }
+@media (min-width: 900px) { .hud { justify-self: end; width: min(100%, 300px); } }
