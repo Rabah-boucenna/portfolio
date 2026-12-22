@@ -5,9 +5,13 @@ const project: Project = {
   title: 'Algérie Télécom complaints',
   domain: 'Data mining',
   line: 'Groups customer complaints and suggests what to do about each one.',
-  art: 'Complaints by channel and urgency. The call centre handles far more than any other channel.',
+  art: 'The complaint form on a screen, next to bars of complaints by channel and urgency. The call centre’s bars are red and tallest.',
+  figure: 'Complaints by channel and urgency. The call centre handles far more than any other channel.',
   stack: ['Python', 'scikit-learn', 'NLP', 'Flask'],
   repo: 'https://github.com/Rabah-boucenna/Customer-Analysis-Mining-',
+  shots: [
+    { src: 'telecom-form', width: 1027, height: 1070, alt: 'The complaint form in Arabic and French, filled in with a slow internet complaint from Algiers.' },
+  ],
   facts: [
     { value: '100k', label: 'complaints analysed' },
     { value: '81.5%', label: 'accuracy on the suggested action' },
