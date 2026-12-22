@@ -11,4 +11,17 @@
   --on-hot: #0b0b0c;
   --scan: rgb(0 0 0 / 0.28);
 }
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #dededa;
+  --tile: #d2d2cd;
+  --ink: #131313;
+  --dim: #54544f;
+  --line: #bcbcb5;
+  --mute: #a9a9a2;
+  --bar: #cbcbc5;
+  --hot: #c2200a;
+  --on-hot: #f6f6f2;
+  --scan: rgb(255 255 255 / 0.22);
+}
 }
