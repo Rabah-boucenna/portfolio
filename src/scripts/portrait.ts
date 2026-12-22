@@ -109,6 +109,26 @@ async function start(root: HTMLElement) {
     draw();
   };
 
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  let run = 0;
+  function show(next: Kernel) {
+    previous = sweep >= H ? kernel : previous;
+    kernel = next;
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.kernel === next.id)));
+    if (note) note.textContent = next.note;
+    readout();
+    const id = ++run;
+    if (still.matches) { sweep = H; paint(); return; }
+    const t0 = performance.now();
+    const step = (t: number) => {
+      if (id !== run) return;
+      sweep = Math.min(H, Math.max(0, ((t - t0) / 900) * H));
+      draw();
+      if (sweep < H) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
   readTheme();
   new ResizeObserver(resize).observe(canvas);
   resize();
