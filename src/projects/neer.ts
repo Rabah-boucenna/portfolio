@@ -14,6 +14,12 @@ const project: Project = {
     { value: '10/10', label: 'test months inside the 95% interval' },
   ],
   sections: [
+    {
+      heading: 'The series',
+      body: [
+        'The nominal effective exchange rate measures the dinar against a basket of trading partners instead of one currency. The Bank for International Settlements publishes it monthly. I used January 2017 to January 2026.',
+      ],
+    },
   ],
 };
 
