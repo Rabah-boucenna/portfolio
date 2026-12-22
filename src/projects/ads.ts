@@ -13,6 +13,12 @@ const project: Project = {
     { value: '4', label: 'booking states, from pending to completed' },
   ],
   sections: [
+    {
+      heading: 'Two sides of a market',
+      body: [
+        'Agencies publish their billboards and services. Companies search by category and location, then send a booking request that the agency accepts or rejects. Each side has its own dashboard, and admins verify accounts.',
+      ],
+    },
   ],
 };
 
