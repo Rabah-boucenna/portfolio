@@ -13,6 +13,7 @@ const linksFor = (g: (typeof skills)[number]) =>
       <div class="skill">
         <h3 class="ui">{g.name}</h3>
         <ul>{g.items.map((s) => <li>{s}</li>)}</ul>
+        <p class="seen ui">{linksFor(g).map((p, i) => <>{i > 0 && ', '}<a href={`/work/${p.slug}/`}>{p.title}</a></>)}</p>
       </div>
     ))}
   </div>
