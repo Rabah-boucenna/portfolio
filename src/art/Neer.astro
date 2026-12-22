@@ -12,4 +12,8 @@ const s = v.length - 10;
 const fan = `${linePath(hi.map((d, i) => [x(s + i), y(d)] as const))}${lo.map((d, i) => [x(s + i), y(d)]).reverse().map(([a, b]) => `L${px(a)} ${px(b)}`).join('')}Z`;
 ---
 <svg viewBox="0 0 600 400" class="art">
+  {[90, 100, 110, 120].map((t) => (
+    <><path d={`M40 ${px(y(t))}H560`} class="ln" /><text x="560" y={y(t) - 6} class="t end">{t}</text></>
+  ))}
+  {[0, 24, 48, 72, 96].map((m) => <text x={x(m)} y="380" class="t">{2017 + m / 12}</text>)}
 </svg>
