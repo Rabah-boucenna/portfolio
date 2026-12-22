@@ -14,6 +14,13 @@ const project: Project = {
     { value: '<1e-4', label: 'largest difference from PyTorch' },
   ],
   sections: [
+    {
+      heading: 'The compiler',
+      body: [
+        'TinyVision takes a PyTorch model, traces it with torch.fx and turns it into its own graph representation. Seven passes then rewrite that graph: batch norms fold into the convolution before them, activations fuse into the layer that feeds them, dead nodes disappear, and each convolution gets the algorithm that suits its shape.',
+        'A memory planner works out how long every activation lives and packs them all into one arena, so the runtime makes a single allocation for activations and reuses it for the whole model.',
+      ],
+    },
   ],
 };
 
