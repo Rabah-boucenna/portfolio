@@ -1,0 +1,9 @@
+---
+import { projects } from '../projects';
+/** Two lines of large type that slide against each other as the page scrolls. Decoration, so hidden from screen readers. */
+const half = Math.ceil(projects.length / 2);
+const rows = [projects.slice(0, half), projects.slice(half)];
+---
+<div class="ticker" aria-hidden="true">
+  {rows.map((r) => <p>{r.map((p) => <span>{p.domain}</span>)}</p>)}
+</div>
