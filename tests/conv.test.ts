@@ -19,3 +19,9 @@ test('edge kernels are silent on a flat image', () => {
     assert.ok(convolve(flat, 5, 5, kernelById(id)).every((v) => v === 0), id);
   }
 });
+
+test('reads past the border repeat the edge pixel', () => {
+  assert.equal(sample(ramp, 3, 3, -4, 1), 0);
+  assert.equal(sample(ramp, 3, 3, 9, 9), 20);
+  assert.equal(patchAt(ramp, 3, 3, 0, 0).length, 9);
+});
