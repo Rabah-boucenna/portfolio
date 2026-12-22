@@ -1,0 +1,8 @@
+.bar {
+  position: fixed; z-index: 20; inset: auto 0 0 0;
+  height: var(--bar-safe); padding: 0 var(--gutter) env(safe-area-inset-bottom, 0px);
+  display: flex; align-items: stretch; justify-content: space-between; gap: 12px;
+  background: var(--bar);
+  view-transition-name: bar;
+}
+.bar nav, .bar-end { display: flex; align-items: stretch; }
