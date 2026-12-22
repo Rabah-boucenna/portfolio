@@ -185,3 +185,20 @@ field.addEventListener('pointermove', (e) => {
   cursor.style.transform = `translate(${e.clientX + 14}px, ${e.clientY + 16}px)`;
 });
 field.addEventListener('pointerleave', () => cursor.classList.remove('on'));
+
+function remember() {
+  try { sessionStorage.setItem('field', JSON.stringify([goal.x / grid.cellW, goal.y / grid.cellH])); } catch { /* private mode */ }
+}
+function restore() {
+  try {
+    const at = JSON.parse(sessionStorage.getItem('field') ?? 'null');
+    if (Array.isArray(at) && at.every(Number.isFinite)) {
+      goal.x = cam.x = at[0] * grid.cellW;
+      goal.y = cam.y = at[1] * grid.cellH;
+    }
+  } catch { /* private mode */ }
+}
+addEventListener('pagehide', remember);
+addEventListener('pageshow', () => {
+  field.querySelectorAll<HTMLElement>('.art-frame').forEach((el) => el.style.removeProperty('view-transition-name'));
+});
