@@ -12,3 +12,6 @@
     max-height: 1200px;
   }
 }
+.hero-intro { grid-area: intro; max-width: 34ch; }
+.hero-intro .lead { margin-top: 14px; font-size: 1.125rem; line-height: 1.45; text-wrap: pretty; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
