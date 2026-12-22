@@ -10,4 +10,9 @@ function tick() {
   timer = window.setTimeout(tick, 1000 - now.getMilliseconds());
 }
 
+document.addEventListener('visibilitychange', () => {
+  clearTimeout(timer);
+  if (!document.hidden) tick();
+});
+
 tick();
