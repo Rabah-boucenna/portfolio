@@ -9,3 +9,8 @@ import ads from './ads';
 import ra7a from './ra7a';
 import footballIq from './football-iq';
 import room from './room';
+
+/** Order matters: it sets the numbering and which tiles sit next to each other. */
+export const projects: Project[] = [
+  tinyvision, rsa, footballIq, neer, ads, telecom, room, clinical, ra7a, floods,
+];
