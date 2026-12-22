@@ -16,3 +16,6 @@
 .js[data-view='field'] .field.is-dragging { cursor: grabbing; }
 .js[data-view='field'] .work-list { display: none; }
 .js[data-view='field'] body { overflow: hidden; }
+.js[data-view='field'] .work-head { position: relative; z-index: 2; pointer-events: none; }
+.js[data-view='field'] .work-head > div:first-child { padding: 10px 14px 12px; margin: -10px -14px; background: var(--bg); }
+.js[data-view='field'] .switch { pointer-events: auto; background: var(--bg); }
