@@ -34,3 +34,7 @@ npm run build    # static site in dist/
 ## Deploy
 
 Import the repository in Vercel and accept the defaults. On any other host, set `SITE_URL` to the public address so links and previews are correct.
+
+## Credits
+
+Fonts: Doto, Martian Mono and Instrument Sans, all under the SIL Open Font License. Exchange rate data: Bank for International Settlements, via FRED. Visual style inspired by [unbelievablycrap.com](https://www.unbelievablycrap.com/).
