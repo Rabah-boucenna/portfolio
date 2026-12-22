@@ -1,3 +1,4 @@
+import { letGo, spot } from './spot';
 import { cellSize, nearest, projectAt, visible, type Lattice } from '../lib/lattice';
 
 const html = document.documentElement;
@@ -61,8 +62,18 @@ function render() {
   }
 }
 
+/** Lights the tile under the mouse. After a move, or on touch and keyboard, the one left in the centre takes it. */
+let settle = false;
+let mouse: { x: number; y: number } | null = null;
+function light(moved = false) {
+  const under = settle || !mouse ? null : document.elementFromPoint(mouse.x, mouse.y)?.closest<HTMLElement>('.field .tile');
+  const tile = under ?? (settle || moved ? cells.get(active)?.querySelector<HTMLElement>('.tile') : null);
+  spot(tile ?? null, tile ? 120 : 500);
+}
+
 let running = false;
 function move() {
+  letGo();
   if (running) return;
   running = true;
   let last = performance.now();
@@ -78,6 +89,7 @@ function move() {
       running = false;
     }
     render();
+    if (!running) light(true);
     if (running) requestAnimationFrame(step);
   };
   requestAnimationFrame(step);
@@ -104,6 +116,8 @@ function measure() {
 field.addEventListener('wheel', (e) => {
   if (e.ctrlKey) return;
   e.preventDefault();
+  settle = false;
+  mouse = { x: e.clientX, y: e.clientY };
   const unit = e.deltaMode === 1 ? 32 : 1;
   goal.x += (e.shiftKey && !e.deltaX ? e.deltaY : e.deltaX) * unit;
   goal.y += (e.shiftKey && !e.deltaX ? 0 : e.deltaY) * unit;
@@ -116,6 +130,7 @@ let blockClick = false;
 field.addEventListener('pointerdown', (e) => {
   if (e.button !== 0 || drag) return;
   blockClick = false;
+  settle = e.pointerType !== 'mouse';
   drag = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: false, vx: 0, vy: 0, t: e.timeStamp };
 });
 
@@ -128,6 +143,7 @@ field.addEventListener('pointermove', (e) => {
     drag.moved = true;
     field.setPointerCapture(e.pointerId);
     field.classList.add('is-dragging');
+    letGo();
   }
   const dt = Math.max(1, e.timeStamp - drag.t);
   Object.assign(drag, { x: e.clientX, y: e.clientY, t: e.timeStamp, vx: dx / dt, vy: dy / dt });
@@ -166,10 +182,13 @@ field.addEventListener('click', (e) => {
 });
 
 const arrows: Record<string, [number, number]> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
-field.addEventListener('keydown', (e) => {
+document.addEventListener('keydown', (e) => {
+  // Works before anything is focused too, but never steals keys from the buttons and links.
+  if (html.dataset.view !== 'field' || !(e.target === document.body || field.contains(e.target as Node))) return;
   const dir = arrows[e.key];
   if (dir) {
     e.preventDefault();
+    settle = true;
     const n = nearest(grid, goal.x, goal.y);
     goal.x = (n.col + dir[0]) * grid.cellW;
     goal.y = (n.row + dir[1]) * grid.cellH;
@@ -183,11 +202,24 @@ field.addEventListener('keydown', (e) => {
 
 field.addEventListener('pointermove', (e) => {
   if (e.pointerType !== 'mouse') return;
+  mouse = { x: e.clientX, y: e.clientY };
   const over = !drag?.moved && (e.target as Element).closest?.('.tile');
   cursor.classList.toggle('on', Boolean(over));
   cursor.style.transform = `translate(${e.clientX + 14}px, ${e.clientY + 16}px)`;
 });
-field.addEventListener('pointerleave', () => cursor.classList.remove('on'));
+field.addEventListener('pointerleave', () => {
+  cursor.classList.remove('on');
+  mouse = null;
+  if (!settle && !running) spot(null);
+});
+
+field.addEventListener('pointerover', (e) => {
+  if (e.pointerType !== 'mouse' || running || drag?.moved) return;
+  settle = false;
+  mouse = { x: e.clientX, y: e.clientY };
+  light();
+});
+field.addEventListener('blur', () => { if (settle) spot(null); });
 
 function remember() {
   try { sessionStorage.setItem('field', JSON.stringify([goal.x / grid.cellW, goal.y / grid.cellH])); } catch { /* private mode */ }
@@ -209,6 +241,7 @@ addEventListener('pageshow', () => {
 const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-set-view]')];
 function setView(view: string) {
   html.dataset.view = view;
+  spot(null, 0);
   buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.setView === view)));
   try { localStorage.setItem('view', view); } catch { /* private mode */ }
   if (view === 'field') { scrollTo(0, 0); measure(); }
