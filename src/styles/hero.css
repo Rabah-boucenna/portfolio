@@ -17,12 +17,12 @@
 .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
 .conv { grid-area: conv; position: relative; min-height: 0; display: grid; place-items: end center; }
 .conv canvas {
-  width: auto; height: min(56svh, 104vw); aspect-ratio: 128 / 144;
+  width: min(100%, 50svh); height: auto; aspect-ratio: 128 / 144;
   touch-action: pan-y;
   mask-image: linear-gradient(#000 74%, transparent 97%);
 }
 @media (min-width: 900px) {
-  .conv canvas { height: min(80svh, 52vw); max-height: 940px; margin-bottom: calc(var(--name) * -0.42); }
+  .conv canvas { width: min(71svh, 45vw, 835px); max-width: none; margin-bottom: calc(var(--name) * -0.42); }
 }
 .conv noscript img { height: min(56svh, 104vw); width: auto; filter: grayscale(1); }
 .hero { --name: calc((100vw - 2 * var(--gutter)) / 4.95); }
