@@ -10,7 +10,7 @@
 @media (min-width: 1024px) {
   .stage .hero { position: sticky; top: 0; }
   /* Leaves room for the longest line on both sides. */
-  .stage .conv canvas { width: min(71svh, 45vw, 100vw - 640px, 835px); }
+  .stage .conv canvas { width: min(71svh, 45vw, 100vw - 664px, 835px); }
   .story { display: grid; grid-template-columns: 1fr 1fr; padding: 6vh var(--gutter) 34vh; }
   .story-figure { display: none; }
   .story .half:first-of-type .line, .story .half:nth-child(2) .line { margin-left: auto; text-align: right; }
