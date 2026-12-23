@@ -8,7 +8,7 @@ test('mod wraps negative numbers', () => {
 });
 
 test('no project sits next to itself', () => {
-  for (const count of [10, 11]) for (let c = -12; c < 12; c++) for (let r = -12; r < 12; r++) {
+  for (const count of [10, 11, 12]) for (let c = -12; c < 12; c++) for (let r = -12; r < 12; r++) {
     const me = projectAt(c, r, count);
     for (let dc = -1; dc <= 1; dc++) for (let dr = -1; dr <= 1; dr++) {
       if (dc || dr) assert.notEqual(projectAt(c + dc, r + dr, count), me, `${c},${r}`);
