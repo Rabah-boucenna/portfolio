@@ -1,4 +1,5 @@
 import type { Project } from './types';
+import safepasta from './safepasta';
 import tinyvision from './tinyvision';
 import rsa from './rsa';
 import neer from './neer';
@@ -12,10 +13,12 @@ import room from './room';
 
 /** Order matters: it sets the numbering and which tiles sit next to each other. */
 export const projects: Project[] = [
-  tinyvision, rsa, footballIq, neer, ads, telecom, room, clinical, ra7a, floods,
+  safepasta, tinyvision, rsa, footballIq, neer, ads, telecom, room, clinical, ra7a, floods,
 ];
 
-const featuredSlugs = ['tinyvision', 'rsa-partial-key-exposure', 'algerian-dinar-forecasting', 'football-iq'];
+const featuredSlugs = [
+  'safepasta', 'tinyvision', 'rsa-partial-key-exposure', 'algerian-dinar-forecasting', 'football-iq', 'algerie-telecom-complaints',
+];
 export const featured: Project[] = featuredSlugs.map((slug) => projects.find((p) => p.slug === slug)!);
 
 export const numberOf = (p: Project): string => String(projects.indexOf(p) + 1).padStart(2, '0');
