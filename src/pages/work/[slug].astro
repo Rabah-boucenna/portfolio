@@ -24,6 +24,7 @@ const next = nextOf(project);
         <div class="case-links ui">
           {project.repo && <a class="btn solid" href={project.repo}>Code on GitHub</a>}
           {project.live && <a class="btn solid" href={project.live}>Open the live site</a>}
+          {project.links?.map((l) => <a class="btn" href={l.href}>{l.label}</a>)}
           <a class="btn" href="/work/">All work</a>
         </div>
       </header>

@@ -18,6 +18,8 @@ export interface Project {
   stack: string[];
   repo?: string;
   live?: string;
+  /** Other places to get it, such as a store page. */
+  links?: { label: string; href: string }[];
   facts: Fact[];
   sections: Section[];
 }
