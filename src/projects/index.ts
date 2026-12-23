@@ -9,11 +9,12 @@ import floods from './floods';
 import ads from './ads';
 import ra7a from './ra7a';
 import footballIq from './football-iq';
+import keyflow from './keyflow';
 import room from './room';
 
 /** Order matters: it sets the numbering and which tiles sit next to each other. */
 export const projects: Project[] = [
-  safepasta, tinyvision, rsa, footballIq, neer, ads, telecom, room, clinical, ra7a, floods,
+  safepasta, tinyvision, rsa, footballIq, neer, keyflow, ads, telecom, room, clinical, ra7a, floods,
 ];
 
 const featuredSlugs = [
