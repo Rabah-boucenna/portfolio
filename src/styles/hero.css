@@ -24,7 +24,7 @@
 @media (min-width: 900px) {
   .conv canvas { width: min(71svh, 45vw, 835px); max-width: none; margin-bottom: calc(var(--name) * -0.42); }
 }
-.conv noscript img { height: min(56svh, 104vw); width: auto; filter: grayscale(1); }
+.conv noscript img { height: min(56svh, 104vw); width: auto; }
 .hero { --name: calc((100vw - 2 * var(--gutter)) / 4.95); }
 .name {
   grid-area: name; position: relative; z-index: 1; pointer-events: none;

@@ -29,10 +29,17 @@ async function load(src: string): Promise<{ lum: Float32Array; mask: Float32Arra
   return { lum, mask, hair };
 }
 
+/** The colour photo behind the first kernel. Without it the portrait still works, in one colour. */
+async function loadPhoto(src: string): Promise<HTMLImageElement | null> {
+  const img = new Image();
+  img.src = src;
+  return img.decode().then(() => img, () => null);
+}
+
 async function start(root: HTMLElement) {
   const canvas = root.querySelector('canvas')!;
   const ctx = canvas.getContext('2d')!;
-  const { lum, mask, hair } = await load(canvas.dataset.src!);
+  const [{ lum, mask, hair }, photo] = await Promise.all([load(canvas.dataset.src!), loadPhoto(canvas.dataset.photo!)]);
 
   const cache = new Map<string, Float32Array>();
   const mapFor = (k: Kernel) => {
@@ -79,6 +86,17 @@ async function start(root: HTMLElement) {
       const a = s * (0.1 + 0.86 * v);
       g.fillRect((i % W) * s + (s - a) / 2, Math.floor(i / W) * s + (s - a) / 2, a, a);
     };
+    if (k.range === 'tone' && photo) {
+      // Untouched pixels keep their real colours: same dots, all one size, over a fainter copy that fills the gaps.
+      for (let i = 0; i < W * H; i++) dab(i, 0.86);
+      g.globalCompositeOperation = 'source-in';
+      g.drawImage(photo, 0, 0, c.width, c.height);
+      g.globalCompositeOperation = 'destination-over';
+      g.globalAlpha = 0.68;
+      g.drawImage(photo, 0, 0, c.width, c.height);
+      sheets.set(k.id, c);
+      return c;
+    }
     g.fillStyle = ink;
     for (let i = 0; i < W * H; i++) if (mask[i] >= 0.5) dab(i, tone(k, i));
     if (k.range === 'magnitude') {

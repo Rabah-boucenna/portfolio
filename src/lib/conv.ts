@@ -14,7 +14,7 @@ const identity: Kernel = {
   label: 'Identity',
   weights: [0, 0, 0, 0, 1, 0, 0, 0, 0],
   range: 'tone',
-  note: 'Passes every pixel through untouched.',
+  note: 'Passes every pixel through untouched, so you see the real colours.',
 };
 
 const sobelX: Kernel = {
