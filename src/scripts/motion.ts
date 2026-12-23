@@ -6,6 +6,8 @@ const PICTURES = '.about-photo img, .award img, .job-photos img, .shots img, .fi
 const BLOCKS = '.job, .skill, .fact, .edu > *, .figure figcaption';
 
 function solve(el: HTMLElement) {
+  // Decoding rewrites the text, which would flatten a heading made of parts, such as the big words beside the portrait.
+  if (el.childElementCount) return;
   const text = el.textContent ?? '';
   // Screen readers get the real heading while the letters are still moving.
   el.setAttribute('aria-label', text);
@@ -44,5 +46,5 @@ if (!still.matches && 'IntersectionObserver' in window) {
   });
   each(PICTURES, 'dots');
   each(BLOCKS, 'rise');
-  each('main h2:not(.sr):not(.word), .award .place');
+  each('main h2:not(.sr), .award .place');
 }
