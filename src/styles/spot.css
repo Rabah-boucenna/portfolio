@@ -1,18 +1,7 @@
-/* Concentrate on one project and the page around it goes black, in both themes. */
-@property --bg { syntax: '<color>'; inherits: true; initial-value: #0b0b0c; }
-@property --tile { syntax: '<color>'; inherits: true; initial-value: #131315; }
-@property --ink { syntax: '<color>'; inherits: true; initial-value: #ecebe6; }
-@property --dim { syntax: '<color>'; inherits: true; initial-value: #95948e; }
-@property --mute { syntax: '<color>'; inherits: true; initial-value: #3b3b3f; }
-@property --bar { syntax: '<color>'; inherits: true; initial-value: #1c1c1f; }
-@property --hot { syntax: '<color>'; inherits: true; initial-value: #ff4128; }
-:root { transition: --bg 0.45s, --tile 0.45s, --ink 0.45s, --dim 0.45s, --mute 0.45s, --bar 0.45s, --hot 0.45s; }
-:root[data-switching] { transition: none; }
-:root[data-spot][data-spot] {
-  --bg: #000; --tile: #101012; --ink: #f2f1ec; --dim: #95948e; --line: #232326;
-  --mute: #2f2f33; --bar: #121214; --hot: #ff4128; --on-hot: #0b0b0c; --scan: rgb(0 0 0 / 0.28);
-}
+/* Concentrate on one project and the ones around it step back. The page keeps its own colours, in both themes. */
+:root { --back: 0.36; }
+:root[data-theme='light'] { --back: 0.32; }
 .featured .tile { transition: opacity 0.45s; }
-[data-spot] .featured .tile:not(.is-spot) { opacity: 0.05; }
+[data-spot] .featured .tile:not(.is-spot) { opacity: var(--back); }
 .tile .art-frame > * { transition: scale 0.9s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .tile.is-spot .art-frame > * { scale: 1.035; }

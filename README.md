@@ -7,7 +7,7 @@ My portfolio: projects, experience, awards and CV. It is a static site built wit
 - **The portrait** on the home page is a real 3×3 convolution running in the browser. It starts in the real colours of the photo; the other kernels turn it to one colour, and the edge kernels mark what they find in red. Pick a kernel, or move over the image to see the numbers. The maths is in [`src/lib/conv.ts`](src/lib/conv.ts).
 - **The text beside it** runs up both sides as you scroll and follows the outline of the portrait. The outline is in `src/data/silhouette.json` and the maths in [`src/lib/wrap.ts`](src/lib/wrap.ts).
 - **The work page** is an endless field you can drag, scroll, flick or move with the arrow keys. A plain list is one click away. The geometry is in [`src/lib/lattice.ts`](src/lib/lattice.ts).
-- **Concentrate on a project** and everything around it goes black, in both themes. That is [`src/scripts/spot.ts`](src/scripts/spot.ts).
+- **Concentrate on a project** and the others step back but stay visible, in both themes. That is [`src/scripts/spot.ts`](src/scripts/spot.ts).
 - **The project pictures** are 3D renders made in Blender from each project's own numbers and screens. The charts on the project pages are SVG drawn at build time, so they follow the dark and light themes.
 - **The GitHub calendar** keeps itself up to date: [`api/contributions.js`](api/contributions.js) reads the public calendar, at most every ten minutes, and the page refreshes from it.
 - **The animations** are in [`src/styles/motion.css`](src/styles/motion.css) and [`src/scripts/motion.ts`](src/scripts/motion.ts), and stay off for anyone who asks their device for less motion.

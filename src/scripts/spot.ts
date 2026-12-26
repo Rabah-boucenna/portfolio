@@ -32,7 +32,7 @@ export function spot(tile: HTMLElement | null, wait = tile ? 140 : 220) {
   }, wait);
 }
 
-/** Lets go of the tile but leaves the page dark, for while the field is moving. */
+/** Lets go of the tile at once, for while the field is moving. */
 export function letGo() {
   clearTimeout(timer);
   current?.classList.remove('is-spot');
