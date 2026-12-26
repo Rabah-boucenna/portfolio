@@ -1,7 +1,7 @@
 .work-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px var(--gap); padding: 20px var(--gutter); }
 .touch-hint, [data-view='list'] .mouse-hint { display: none; }
 @media (pointer: coarse) { .touch-hint { display: inline; } .mouse-hint, [data-view='list'] .touch-hint { display: none; } }
-.work-head p { max-width: 44ch; margin-top: 8px; color: var(--dim); }
+.work-head p { max-width: 44ch; margin-top: 8px; color: var(--dim); text-wrap: balance; }
 .work-list { display: grid; gap: clamp(28px, 4vw, 64px) var(--gap); padding: 24px var(--gutter) var(--section); }
 @media (min-width: 700px) { .work-list { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 1500px) { .work-list { grid-template-columns: repeat(3, 1fr); } }
@@ -19,7 +19,12 @@
 .js[data-view='field'] .work-list { display: none; }
 .js[data-view='field'] body { overflow: hidden; }
 .js[data-view='field'] .work-head { position: relative; z-index: 2; pointer-events: none; }
-.js[data-view='field'] .work-head > div:first-child { padding: 10px 14px 12px; margin: -10px -14px; background: var(--bg); }
+/* The heading sits on a fade out of the corner, so pictures drift under it instead of being cut off. */
+.js[data-view='field'] .work-head > div:first-child { position: relative; }
+.js[data-view='field'] .work-head > div:first-child::before {
+  content: ''; position: absolute; z-index: -1; left: calc(-1 * var(--gutter)); top: -20px; width: 230%; height: 280%;
+  background: radial-gradient(100% 100% at 0 0, var(--bg) 44%, color-mix(in srgb, var(--bg) 90%, transparent) 57%, color-mix(in srgb, var(--bg) 52%, transparent) 71%, color-mix(in srgb, var(--bg) 16%, transparent) 87%, transparent);
+}
 .js[data-view='field'] .switch { pointer-events: auto; background: var(--bg); }
 .plane { position: absolute; left: 50%; top: 50%; width: 0; height: 0; will-change: transform; }
 .cell {
