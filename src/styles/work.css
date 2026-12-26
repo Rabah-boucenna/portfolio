@@ -28,10 +28,10 @@
   padding: calc(var(--cw) * 0.055);
   contain: layout style;
 }
-.cell .tile { opacity: 0.3; transition: opacity 0.45s, scale 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.cell .tile { opacity: 0.7; transition: opacity 0.45s, scale 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .cell .tile:hover, .cell.is-active .tile { opacity: 1; }
 .is-dragging .tile { scale: 0.96; }
-[data-spot] .field:has(.is-spot) .cell .tile { opacity: 0.035; }
+[data-spot] .field:has(.is-spot) .cell .tile { opacity: var(--back); }
 [data-spot] .field:has(.is-spot) .cell .tile.is-spot { opacity: 1; }
 .cell .tile-line { display: none; }
 .cursor {
